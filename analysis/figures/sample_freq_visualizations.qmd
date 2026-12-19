@@ -1,0 +1,289 @@
+---
+title: "sample_freq_visualizations"
+format: html
+echo: false
+---
+
+# Visualizations from sampling frequency analysis
+
+## Loading in libraries and source code
+```{r}
+library(tidyverse)
+library(here)
+library(patchwork)
+
+source(here("analysis/sample_freq_visualizations.R"))
+
+```
+
+## Loading in csv files
+
+```{r}
+sampleFreqNestingComb <- read_csv(here("analysis/data/derived_data/sample_freq_nesting.csv"))
+sampleFreqEmergedComb<- read_csv(here("analysis/data/derived_data/sample_freq_emerged.csv"))
+sampleFreqCellSumComb<- read_csv(here("analysis/data/derived_data/sample_freq_cellSum.csv"))
+
+```
+
+## boxplots, scatter plots, and violin plots for each GoF and each output
+
+### NRMSE
+
+#### Nesting bees per day sample analysis
+
+```{r}
+
+nestingSampleFreqGraphNRMSE
+
+
+
+nestingRawSampleFreqNRMSE
+
+
+nestingVioSampleFreqNRMSE
+```
+
+Cut-off around 25 timestep sampling frequency
+
+#### Emerged bees per year sample analysis
+
+```{r}
+
+emergedSampleFreqGraphNRMSE
+
+
+
+emergedRawSampleFreqNRMSE
+
+
+emergedVioSampleFreqNRMSE
+
+```
+
+#### Cell sum per day sample analysis
+
+```{r}
+
+cellSumSampleFreqGraphNRMSE
+
+
+
+cellSumRawSampleFreqNRMSE
+
+
+
+cellSumVioSampleFreqNRMSE
+
+```
+
+Sample freq. at 14 timesteps and below remains stable, hiccup around intervals 15-17, then better again until 22 timesteps interval
+
+### NMAE
+
+#### Nesting bees per day sample analysis
+
+```{r}
+
+nestingSampleFreqGraphNMAE
+
+
+
+nestingRawSampleFreqNMAE
+
+
+
+nestingVioSampleFreqNMAE
+
+```
+
+Timestep interval 31 and under remains stable
+
+#### Emerged bees per year sample analysis
+
+```{r}
+
+emergedSampleFreqGraphNMAE
+
+
+
+emergedRawSampleFreqNMAE
+
+
+emergedVioSampleFreqNMAE
+```
+
+#### Cell sum per day sample analysis
+
+```{r}
+
+cellSumSampleFreqGraphNMAE
+
+
+
+cellSumRawSampleFreqNMAE
+
+
+
+cellSumVioSampleFreqNMAE
+```
+
+Remains stable with 14 timestep intervals and under, also from 18-22 timestep sampling frequencies
+
+### ME
+
+#### Nesting bees per day sample analysis
+
+```{r}
+
+nestingSampleFreqGraphME
+
+
+nestingRawSampleFreqME
+
+
+
+nestingVioSampleFreqME
+
+```
+
+Remains stable throughout with some outlying spreads at 45 and 50 timestep sampling frequencies
+
+#### Emerged bees per year sample analysis
+
+```{r}
+
+emergedSampleFreqGraphME
+
+
+
+emergedRawSampleFreqME
+
+
+emergedVioSampleFreqME
+```
+
+Many outliers in every sampling frequency, trend is stable generally with 49 and 50 timestep intervals a bit less stable
+
+#### Cell sum per day sample analysis
+
+```{r}
+
+cellSumSampleFreqGraphME
+
+
+
+cellSumRawSampleFreqME
+
+
+
+cellSumVioSampleFreqME
+```
+
+Stability until 24 timestep sampling frequencies with more outliers at 16 timestep sampling frequency
+
+### RSR
+
+#### Nesting bees per day sample analysis
+
+```{r}
+
+nestingSampleFreqGraphRSR
+
+
+
+nestingRawSampleFreqRSR
+
+
+nestingVioSampleFreqRSR
+
+```
+
+Stability up until 18 timestep sampling frequency
+
+#### Emerged bees per year sample analysis
+
+```{r}
+
+emergedSampleFreqGraphRSR
+
+
+
+emergedRawSampleFreqRSR
+
+
+emergedVioSampleFreqRSR
+```
+
+Generally stable up until 33 timestep sampling frequency, very stable up until 13 timestep sampling frequency
+
+#### Cell sum per day sample analysis
+
+```{r}
+
+cellSumSampleFreqGraphRSR
+
+
+cellSumRawSampleFreqRSR
+
+
+cellSumVioSampleFreqRSR
+```
+
+Stable up until 13 timestep sampling frequencies, more variation fro,m 14-18, then stabilizes from 18-22 timestep sampling frequencies.
+
+### **Summarized**
+
+#### Nesting
+
+```{r}
+
+# Boxplots
+(nestingSampleFreqGraphNRMSE + nestingSampleFreqGraphNMAE) /
+  (nestingSampleFreqGraphME + nestingSampleFreqGraphME)
+
+# Raw data
+(nestingRawSampleFreqNRMSE + nestingRawSampleFreqNMAE) / 
+  (nestingRawSampleFreqME + nestingRawSampleFreqRSR)
+
+# Violin plots
+(nestingVioSampleFreqNRMSE + nestingVioSampleFreqNMAE) / 
+  (nestingVioSampleFreqME + nestingVioSampleFreqRSR)
+
+```
+
+#### Emerged
+
+```{r}
+
+# Boxplots
+(emergedSampleFreqGraphNRMSE + emergedSampleFreqGraphNMAE) /
+  (emergedSampleFreqGraphME + emergedSampleFreqGraphME)
+
+# Raw data
+(emergedRawSampleFreqNRMSE + emergedRawSampleFreqNMAE) / 
+  (emergedRawSampleFreqME + emergedRawSampleFreqRSR)
+
+# Violin plots
+(emergedVioSampleFreqNRMSE + emergedVioSampleFreqNMAE) / 
+  (emergedVioSampleFreqME + emergedVioSampleFreqRSR)
+```
+
+#### Cell Sum
+
+```{r}
+
+# Boxplots
+(cellSumSampleFreqGraphNRMSE + cellSumSampleFreqGraphNMAE) /
+  (cellSumSampleFreqGraphME + cellSumSampleFreqGraphME)
+
+
+# Raw data
+(cellSumRawSampleFreqNRMSE + cellSumRawSampleFreqNMAE) / 
+  (cellSumRawSampleFreqME + cellSumRawSampleFreqRSR)
+
+# Violin plots
+(cellSumVioSampleFreqNRMSE + cellSumVioSampleFreqNMAE) / 
+  (cellSumVioSampleFreqME + cellSumVioSampleFreqRSR)
+```
+
+

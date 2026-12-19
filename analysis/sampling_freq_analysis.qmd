@@ -1,0 +1,138 @@
+---
+title: "sampling_freq_analysis"
+format: html
+---
+
+# Varying sampling frequency and comparing GoF values, sample size remains stable (100 model run pool)
+
+## Loading in libraries and source code
+```{r}
+library(nlrx)
+library(tidyverse)
+library(viridisLite)
+library(patchwork)
+library(here)
+
+source(file = "functions/sampling.R")
+source(file = "functions/calcGoFs.R")
+```
+
+## Loading in model pool DF
+```{r}
+modelRunPool <- read.csv("data/raw_data/nlrxOutput/test-100-runs_lhs.csv")
+modelRunPool <- modelRunPool |> rename(`[run number]` = X.run.number.,
+                                      `[step]` = X.step.)
+```
+
+## Using repeats of the model pool DF for the varied sampled frequencies
+```{r}
+
+sampleFreqAnalysis <- list()
+
+sampleFreq100 <- sampling(modelRunPool, 100)
+```
+
+## Filtering data with sampling frequencies for each run, then calculating the GoF metrics
+```{r}
+
+
+sampleFreqNesting <- list()
+sampleFreqEmerged <- list()
+sampleFreqCellSum <- list()
+
+# Setting up the list of the different model runs for varied sample freqencies, with the correct sampling frequencies
+for (m in 1:50) {
+  # List index assigning the sampleFreq100 list containing the observed and sampled model run data, obs stays untouched
+  sampleFreqAnalysis[[m]] <- sampleFreq100
+  
+  # Grabbing output df for GoF functions
+  outputDF <- sampleFreqAnalysis[[m]]$allOutputs
+  
+  # Assigning DF for simpler manipulation and filter runs every m timesteps
+  sampledDF <- sampleFreqAnalysis[[m]]$sampled |> filter(timestep %% m == 0)
+  
+  # Reassigning the filtered sample data frame  back into its original spot in the large DF
+  sampleFreqAnalysis[[m]]$sampled <- sampledDF
+  
+  # Calculating the GoFs and putting them into their own lists
+  
+  sampleFreqNesting[[m]] <- calcAllGoF(observedDF = sampledDF, 
+                                        observedCol = "nestingSample", 
+                                        predictedDF = outputDF,
+                                        predictedCol = "bees.nesting.today")
+  sampleFreqEmerged[[m]] <- calcAllGoF(observedDF = sampledDF, 
+                                       observedCol = "emergedSample", 
+                                       predictedDF = outputDF,
+                                       predictedCol = "bees.emerged.yr")
+  sampleFreqCellSum[[m]] <- calcAllGoF(observedDF = sampledDF, 
+                                       observedCol = "cellNumSample", 
+                                       predictedDF = outputDF,
+                                       predictedCol = "sum.cells.today")
+  
+}
+
+
+```
+
+NAs were generated due to the sampled data of larger sampling frequencies only picking up 0s, causing the mean values in the GoF calculations to be 0, resulting in 0 in the denominator, which causes -/+Inf. This happens notably in the Cell Sum per day outputs.
+
+```{r}
+
+# Creating long form DF for daily nesting output
+sampleFreqNestingLong <- lapply(seq_along(sampleFreqNesting), function(i) {
+  dfNest <- sampleFreqNesting[[i]] |> 
+    mutate(samplingInterval = i) |> 
+    pivot_longer(
+      cols = c("nrmse", "nmae", "me", "rsr"),
+      names_to = "Gof",
+      values_to = "value"
+    ) 
+  dfNest
+})
+
+sampleFreqNestingComb <- bind_rows(sampleFreqNestingLong)
+
+
+# Creating long form DF for emerged output
+sampleFreqEmergedLong <- lapply(seq_along(sampleFreqEmerged), function(i) {
+  dfNest <- sampleFreqEmerged[[i]] |> 
+    mutate(samplingInterval = i) |> 
+    pivot_longer(
+      cols = c("nrmse", "nmae", "me", "rsr"),
+      names_to = "Gof",
+      values_to = "value"
+    ) 
+  dfNest
+})
+
+sampleFreqEmergedComb <- bind_rows(sampleFreqEmergedLong)
+
+
+# Creating long form DF for cell sum output
+sampleFreqCellSumLong <- lapply(seq_along(sampleFreqCellSum), function(i) {
+  dfNest <- sampleFreqCellSum[[i]] |> 
+    mutate(samplingInterval = i) |> 
+    pivot_longer(
+      cols = c("nrmse", "nmae", "me", "rsr"),
+      names_to = "Gof",
+      values_to = "value"
+    ) 
+  dfNest
+})
+
+sampleFreqCellSumComb <- bind_rows(sampleFreqCellSumLong)
+```
+
+
+## Saving DFs as csv files
+```{r}
+
+write_csv(sampleFreqNestingComb, file = here("analysis/data/derived_data/sample_freq_nesting.csv"))
+
+write_csv(sampleFreqEmergedComb, file = here("analysis/data/derived_data/sample_freq_emerged.csv"))
+
+write_csv(sampleFreqCellSumComb, file = here("analysis/data/derived_data/sample_freq_cellSum.csv"))
+
+```
+
+

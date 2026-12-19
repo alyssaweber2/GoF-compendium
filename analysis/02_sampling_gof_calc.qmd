@@ -1,0 +1,163 @@
+---
+title: "02_sampling_gof_calc"
+format: html
+---
+
+# Sampling data for three sampling methods & calculating GoFs
+
+
+## Loading in libraries and source code
+```{r}
+library(nlrx)
+library(tidyverse)
+library(viridisLite)
+library(patchwork)
+
+source(file = "functions/sampling.R")
+source(file = "functions/calcGoFs.R")
+```
+
+
+## Importing nlrx model pool
+```{r}
+modelRunPool <- read.csv("data/raw_data/nlrxOutput/test-100-runs_lhs.csv")
+modelRunPool <- modelRunPool |> rename(`[run number]` = X.run.number.,
+                                      `[step]` = X.step.)
+```
+
+
+## Sampling from the model pool
+```{r}
+
+# Near perfect
+nearPerfList <- sampling(modelRunPool, 100)
+
+nearPerfSampled <- nearPerfList$sampled
+nearPerfAllOutputs <- nearPerfList$allOutputs
+
+
+# Realistic
+realisticList <- sampling(modelRunPool, 25)
+
+realisticSampled <- realisticList$sampled |>
+  filter(timestep%%5 == 0) 
+realisticAllOutputs <- realisticList$allOutputs
+
+# Not-ideal
+notIdealList <- sampling(modelRunPool, 5)
+
+notIdealSampled <- notIdealList$sampled |> 
+  filter(timestep%%30 == 0)
+notIdealAllOutputs <- notIdealList$allOutputs
+
+```
+
+## Calculating GoF metrics for each sampling method
+
+```{r}
+
+## Near perfect
+
+# Nesting
+nearPerfAllGoFNesting <- calcAllGoF(observedDF = nearPerfSampled, 
+              observedCol = "nestingSample", 
+              predictedDF = nearPerfAllOutputs,
+              predictedCol = "bees.nesting.today")
+nearPerfAllGoFNesting <- nearPerfAllGoFNesting |>  
+  mutate(samplingMethod = "near perfect")
+
+# Emerged
+nearPerfAllGoFEmerged <- calcAllGoF(observedDF = nearPerfSampled, 
+                          observedCol = "emergedSample", 
+                          predictedDF = nearPerfAllOutputs,
+                          predictedCol = "bees.emerged.yr")
+nearPerfAllGoFEmerged<- nearPerfAllGoFEmerged |>  
+  mutate(samplingMethod = "near perfect")
+
+# Cell Sum
+nearPerfAllGoFCellSum <- calcAllGoF(observedDF = nearPerfSampled, 
+                          observedCol = "cellNumSample", 
+                          predictedDF = nearPerfAllOutputs,
+                          predictedCol = "sum.cells.today")
+nearPerfAllGoFCellSum <- nearPerfAllGoFCellSum |>  
+  mutate(samplingMethod = "near perfect")
+
+
+
+
+## Realistic
+
+# Nesting
+realisticAllGoFNesting <- calcAllGoF(observedDF = realisticSampled, 
+                                     observedCol = "nestingSample", 
+                                     predictedDF = realisticAllOutputs,
+                                     predictedCol = "bees.nesting.today")
+realisticAllGoFNesting <- realisticAllGoFNesting |>  
+  mutate(samplingMethod = "realistic") 
+  
+
+# Emerged
+realisticAllGoFEmerged <- calcAllGoF(observedDF = realisticSampled, 
+                          observedCol = "emergedSample", 
+                          predictedDF = realisticAllOutputs,
+                          predictedCol = "bees.emerged.yr")
+realisticAllGoFEmerged <- realisticAllGoFEmerged |>  
+  mutate(samplingMethod = "realistic") 
+
+# Cell Sum
+realisticAllGoFCellSum <- calcAllGoF(observedDF = realisticSampled, 
+                          observedCol = "cellNumSample", 
+                          predictedDF = realisticAllOutputs,
+                          predictedCol = "sum.cells.today")
+realisticAllGoFNesting <- realisticAllGoFCellSum |>  
+  mutate(samplingMethod = "realistic") 
+
+
+## Not-ideal
+
+# Nesting
+notIdealAllGoFNesting <- calcAllGoF(observedDF = notIdealSampled, 
+                                     observedCol = "nestingSample", 
+                                     predictedDF = notIdealAllOutputs,
+                                     predictedCol = "bees.nesting.today")
+notIdealAllGoFNesting <- notIdealAllGoFNesting |>  
+  mutate(samplingMethod = "not ideal") 
+
+# Emerged
+notIdealAllGoFEmerged <- calcAllGoF(observedDF = notIdealSampled, 
+                          observedCol = "emergedSample", 
+                          predictedDF = notIdealAllOutputs,
+                          predictedCol = "bees.emerged.yr")
+notIdealAllGoFEmerged<- notIdealAllGoFEmerged |>  
+  mutate(samplingMethod = "not ideal")
+
+# Cell Sum
+notIdealAllGoFCellSum <- calcAllGoF(observedDF = notIdealSampled, 
+                          observedCol = "cellNumSample", 
+                          predictedDF = notIdealAllOutputs,
+                          predictedCol = "sum.cells.today")
+notIdealAllGoFCellSum <- notIdealAllGoFCellSum |>  
+  mutate(samplingMethod = "not ideal") 
+
+```
+
+# Combining to create data frames for each model output
+
+```{r}
+allGoFNesting <- bind_rows(nearPerfAllGoFNesting, 
+                           realisticAllGoFNesting,
+                           notIdealAllGoFNesting)
+write_csv(allGoFNesting, file = here("analysis/data/derived_data/all_gof_nesting.csv"))
+
+allGoFEmerged <- bind_rows(nearPerfAllGoFEmerged, 
+                           realisticAllGoFEmerged,
+                           notIdealAllGoFEmerged)
+write_csv(allGoFNesting, file = here("analysis/data/derived_data/all_gof_emerged.csv"))
+
+allGoFCellSum <- bind_rows(nearPerfAllGoFCellSum, 
+                           realisticAllGoFCellSum,
+                           notIdealAllGoFCellSum)
+write_csv(allGoFNesting, file = here("analysis/data/derived_data/all_gof_cellSum.csv"))
+
+```
+

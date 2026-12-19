@@ -1,9 +1,14 @@
 Package: gofcompendium
-Title: What the Package Does (One Line, Title Case)
+Title: A research compendium containing all analyses and functions for GoF performance analysis of an IBM
 Version: 0.0.0.9000
 Authors@R:
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+    person("Alyssa", "Weber", , "alyssagrace.weber@stud.uni-goettingen.de", role = c("aut", "cre"))
+Description: This package serves as an organizational framework for the analyses conducted
+for this study of assessing the performance of goodness of fit metrics with the SolBeePop model
+using various sampling methods. Functions that are used to calculate various GoF metrics, sample 
+from large data pools, and nlrx-based model runs are readily available and able to be applied in 
+various contexts in the analysis. Data visualizations are also to be egnerated and stored in an 
+organized way to ensure easy user access and readability. 
 License: MIT + file LICENSE
 ByteCompile: true
 Config/roxygen2/version: 8.1.2

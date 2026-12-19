@@ -1,0 +1,380 @@
+---
+project:
+  execute-dir: project
+
+title: "sample_size_analysis"
+format: html
+
+---
+
+# Varying sample size and comparing GoF values, sampling frequency is stable (daily)
+
+## Loading in libraries and source code
+```{r}
+library(nlrx)
+library(tidyverse)
+library(viridisLite)
+library(patchwork)
+
+source(file = "functions/sampling.R")
+source(file = "functions/calcGoFs.R")
+```
+
+## Loading in model pool DF
+```{r}
+modelRunPool <- read.csv("data/raw_data/nlrxOutput/test-100-runs_lhs.csv")
+modelRunPool <- modelRunPool |> rename(`[run number]` = X.run.number.,
+                                      `[step]` = X.step.)
+```
+
+
+
+## Creating list full of sampling event with varied sample sizes from 4 to 100 by 1 for both regular and scaled instances
+
+```{r}
+# Creating the sampling analysis objects for the for-loop
+sampleSizeList <- list()
+listIndex <-  0
+
+for(s in seq(from = 4, to = 100, by = 1)) {
+  
+  listIndex <-  listIndex + 1 # increases by 1 to move the index down for the list
+  print(paste("Sampling for sample size:", s))
+  
+  sampleTempDF <- sampling(modelRunPool, s) # sampling done based on for-loop sample size
+  
+  sampleSizeList[[listIndex]] <- sampleTempDF # adding sampled DF to the end DF
+}
+
+```
+
+## Calculating all GoFs per model output then allocating them to new output lists
+
+```{r}
+
+smpAnIndex <- 0
+
+nestSmpAnList <- list()
+emergeSmpAnList <- list()
+cellSumSmpAnList <- list()
+
+# Sampling every other sample size for the original sample size comparison
+for (i in seq(from = 1, to = length(sampleSizeList), by = 2)) {
+  # attaining dfs for GoF calcaulation for each sample size case
+  sampledDF <- sampleSizeList[[i]]$sampled
+  outputDF <- sampleSizeList[[i]]$allOutputs
+  
+  # adjusting index for list indexing of all outputs
+  smpAnIndex= smpAnIndex + 1
+  
+  # Calculating all of the GoF values and combining them into one DF for each output
+  nestingDF <- calcAllGoF(observedDF = sampledDF, 
+              observedCol = "nestingSample", 
+              predictedDF = outputDF,
+              predictedCol = "bees.nesting.today")
+  
+  emergedDF <- calcAllGoF(observedDF = sampledDF, 
+                          observedCol = "emergedSample", 
+                          predictedDF = outputDF,
+                          predictedCol = "bees.emerged.yr")
+  
+  cellSumDF <- calcAllGoF(observedDF = sampledDF, 
+                          observedCol = "cellNumSample", 
+                          predictedDF = outputDF,
+                          predictedCol = "sum.cells.today")
+  
+  # Inserting each df into correct index of list for each output
+  nestSmpAnList[[smpAnIndex]] <- nestingDF
+  emergeSmpAnList[[smpAnIndex]] <- emergedDF
+  cellSumSmpAnList[[smpAnIndex]] <- cellSumDF
+  
+  
+}
+```
+
+## Combining all sample size analysis occurrences from the list into one DF
+
+```{r}
+
+nestSmpAnList <- lapply(seq_along(nestSmpAnList), function(i) {
+  dfNest <- nestSmpAnList[[i]] |> 
+    mutate(sampleSize = length(unique(nestSmpAnList[[i]][["run"]]))) |> 
+    pivot_longer(
+      cols = c("nrmse", "nmae", "me", "rsr"),
+      names_to = "Gof",
+      values_to = "value"
+    ) 
+  dfNest
+})
+
+sampleAnalysisGoFNesting <- bind_rows(nestSmpAnList)
+
+
+
+emergeSmpAnList <- lapply(seq_along(emergeSmpAnList), function(i) {
+  dfEmerged <- emergeSmpAnList[[i]] |> 
+    mutate(sampleSize = length(unique(emergeSmpAnList[[i]][["run"]]))) |> 
+    pivot_longer(
+      cols = c("nrmse", "nmae", "me", "rsr"),
+      names_to = "Gof",
+      values_to = "value"
+    ) 
+  dfEmerged
+})
+
+sampleAnalysisGoFEmerged <- bind_rows(emergeSmpAnList)
+
+
+
+cellSumSmpAnList <- lapply(seq_along(cellSumSmpAnList), function(i) {
+  dfCellSum <- cellSumSmpAnList[[i]] |> 
+    mutate(sampleSize = length(unique(cellSumSmpAnList[[i]][["run"]]))) |> 
+    pivot_longer(
+      cols = c("nrmse", "nmae", "me", "rsr"),
+      names_to = "Gof",
+      values_to = "value"
+    ) 
+  dfCellSum
+})
+
+sampleAnalysisGoFCellSum <- bind_rows(cellSumSmpAnList)
+```
+
+## Scaling sample sizes to 100 observation points per GoF
+
+```{r}
+# Creating the sampling analysis objects for the for-loop
+# sampleSizeListScaled <- sampleSizeList
+# listIndex <-  0
+
+
+# sampling everything from sample size 4 to sample size 100, no skips
+# for(s in seq(from = 4, to = 100, by = 1)) {
+#   
+#   listIndex <-  listIndex + 1 # increases by 1 to move the index down for the list
+#   
+#   sampleTempDF <- sampling(modelRunPool, s) # sampling done based on for-loop sampole size
+#   
+#   sampleSizeListScaled[[listIndex]] <- sampleTempDF # adding sampled DF to the end DF
+# }
+```
+
+## Resampling the eligible sample sizes until they have 100 GoF metrics to compare to the 100 model run sample size
+
+```{r}
+
+sampleSizeListScaled <- sampleSizeList
+
+## Need to resample for every single sample size to pick from, not every 2 samples
+smpAnIndex <- 0
+smpSizes <- c(4, 5, 10, 20, 25, 50)
+
+nestSmpAnListScaled <- list()
+emergeSmpAnListScaled <- list()
+cellSumSmpAnListScaled <- list()
+
+
+  
+for (r in 1:length(sampleSizeListScaled)) {
+  
+  # Checking to see how big the sample size is through how many duplicate timesteps there are
+  examinedSampleSize <- sampleSizeListScaled[[r]]$sampled |> 
+    filter(timestep == 2556) |> 
+    nrow()
+  
+  originalSampleSize <- examinedSampleSize
+  
+  # Making sure that the right sample sizes are indeed found
+  if (any(smpSizes == examinedSampleSize)) {
+    
+    print(paste("Sample size", examinedSampleSize, "was found"))
+    
+    # attaining dfs for GoF calcaulation for each sample size case
+    sampledDF <- sampleSizeListScaled[[r]]$sampled
+    outputDF <- sampleSizeListScaled[[r]]$allOutputs
+    
+    # Calculating the GoFs for the original found samples
+    nestingDF<- calcAllGoF(observedDF = sampledDF, 
+                                observedCol = "nestingSample", 
+                                predictedDF = outputDF,
+                                predictedCol = "bees.nesting.today")
+    nestingDF <- nestingDF |> mutate(sampleSize = originalSampleSize)
+    
+    emergedDF <- calcAllGoF(observedDF = sampledDF, 
+                                observedCol = "emergedSample", 
+                                predictedDF = outputDF,
+                                predictedCol = "bees.emerged.yr")
+    emergedDF <- emergedDF |> mutate(sampleSize = originalSampleSize)
+    
+    cellSumDF <- calcAllGoF(observedDF = sampledDF, 
+                                observedCol = "cellNumSample", 
+                                predictedDF = outputDF,
+                                predictedCol = "sum.cells.today")
+    cellSumDF <- cellSumDF |> mutate(sampleSize = originalSampleSize)
+    
+    
+    # Since there are less observations in each sampled DF, we need to add more repetitions of the sampling to each of the sampledDFs until it reaches 100 model runs/ samples
+    while (examinedSampleSize < 100) {      
+      
+      # adding up the sample size total until it is scaled to 100 to make while loop stop
+      examinedSampleSize <- examinedSampleSize + originalSampleSize
+      
+      
+      # doing new sampling, but with original sample size before sampling repetitions
+      samplingRepeatList <- sampling(modelRunPool, originalSampleSize)
+      sampledDF <- samplingRepeatList$sampled
+      
+      # Combining the newly sampled df with the sampledDF to increase the number of observations/ model runs/ samples
+      # sampledDF <- bind_rows(sampledDF, samplingRepeatSampled)
+      
+      # recalculating the sample size after the sampling and appending to DF for reevaluation for while loop
+      # examinedSampleSize <- sampledDF |> 
+      #   filter(timestep == 2556) |> 
+      #   nrow()
+      
+      nestingDFtemp <- calcAllGoF(observedDF = sampledDF, 
+                              observedCol = "nestingSample", 
+                              predictedDF = outputDF,
+                              predictedCol = "bees.nesting.today")
+      nestingDFtemp <- nestingDFtemp |> mutate(sampleSize = originalSampleSize)
+      
+      emergedDFtemp <- calcAllGoF(observedDF = sampledDF, 
+                              observedCol = "emergedSample", 
+                              predictedDF = outputDF,
+                              predictedCol = "bees.emerged.yr")
+      emergedDFtemp <- emergedDFtemp |> mutate(sampleSize = originalSampleSize)
+      
+      cellSumDFtemp <- calcAllGoF(observedDF = sampledDF, 
+                              observedCol = "cellNumSample", 
+                              predictedDF = outputDF,
+                              predictedCol = "sum.cells.today")
+      cellSumDFtemp <- cellSumDFtemp |> mutate(sampleSize = originalSampleSize)
+      
+      # adding the GoF DFs to the ouput DFs to scale them up to have same number of data points
+      nestingDF <- bind_rows(nestingDF, nestingDFtemp)
+      emergedDF <- bind_rows(emergedDF, emergedDFtemp)
+      cellSumDF <- bind_rows(cellSumDF, cellSumDFtemp)
+
+      
+    }
+    
+    # Creating confirmation loop that everything is running correctly before continuing
+      if (examinedSampleSize == 100) {
+        print(paste("Observations successfully scaled for", originalSampleSize, "sample size."))
+      } else {
+       stop(paste("Observations did not scale correctly. Only",
+                  examinedSampleSize, 
+                  "scaled points instead of 100. Check calculations or scaling methods"))
+      }
+  
+    
+    
+    # adjusting index for list indexing of all outputs correctly into final list
+    smpAnIndex= smpAnIndex + 1
+    
+ 
+    
+    # Inserting each df into correct index of list for each output
+    nestSmpAnListScaled[[smpAnIndex]] <- nestingDF
+    emergeSmpAnListScaled[[smpAnIndex]] <- emergedDF
+    cellSumSmpAnListScaled[[smpAnIndex]] <- cellSumDF
+    
+    # maybe a while condition to make the obs = 100 total?
+    
+  }
+  
+}
+```
+
+## Combining and organizing GoF lists to create a GoF DF per output
+
+
+```{r}
+#Nesting output
+nestSmpAnScaled <- lapply(seq_along(nestSmpAnListScaled), function(i) {
+  dfNest <- nestSmpAnListScaled[[i]] |> 
+    pivot_longer(
+      cols = c("nrmse", "nmae", "me", "rsr"),
+      names_to = "Gof",
+      values_to = "value"
+    ) 
+  dfNest
+})
+
+# Adding in the 100 model run GoFs for comparison
+allModelRunGoFNesting <- sampleAnalysisGoFNesting |> filter(sampleSize == 100)
+
+nestSmpAnScaled <- bind_rows(nestSmpAnScaled, allModelRunGoFNesting)
+
+# emerged output
+emergeSmpAnScaled <- lapply(seq_along(emergeSmpAnListScaled), function(i) {
+  dfNest <- emergeSmpAnListScaled[[i]] |> 
+    pivot_longer(
+      cols = c("nrmse", "nmae", "me", "rsr"),
+      names_to = "Gof",
+      values_to = "value"
+    ) 
+  dfNest
+})
+
+# Adding in the 100 model run GoFs for comparison
+allModelRunGoFEmerged <- sampleAnalysisGoFEmerged |> filter(sampleSize == 100)
+
+emergedSmpAnScaled <- bind_rows(emergeSmpAnScaled, allModelRunGoFEmerged)
+
+# cellSum output
+cellSumSmpAnScaled <- lapply(seq_along(cellSumSmpAnListScaled), function(i) {
+  dfNest <- cellSumSmpAnListScaled[[i]] |> 
+    pivot_longer(
+      cols = c("nrmse", "nmae", "me", "rsr"),
+      names_to = "Gof",
+      values_to = "value"
+    ) 
+  dfNest
+})
+
+# Adding in the 100 model run GoFs for comparison
+allModelRunGoFCellSum <- sampleAnalysisGoFCellSum |> filter(sampleSize == 100)
+
+cellSumSmpAnScaled <- bind_rows(cellSumSmpAnScaled, allModelRunGoFCellSum)
+```
+
+## Saving and exporting DFs
+
+```{r}
+
+# NON-SCALED DFs
+# GoF DF for the nesting output,  not scaled
+write_csv(sampleAnalysisGoFNesting, 
+          file = here("analysis/data/derived_data/sample_size_nesting.csv"))
+
+# GoF DF for the emerged output,  not scaled
+write_csv(sampleAnalysisGoFEmerged, 
+          file = here("analysis/data/derived_data/sample_size_emerged.csv"))
+
+# GoF DF for the cellSum output,  not scaled
+write_csv(sampleAnalysisGoFCellSum, 
+          file = here("analysis/data/derived_data/sample_size_cellSum.csv"))
+
+
+# SCALED DFs
+# GoF DF for the nesting output, scaled
+write_csv(nestSmpAnScaled, 
+          file = here("analysis/data/derived_data/sample_size_nesting_scaled.csv"))
+
+# GoF DF for the emerged output, scaled
+write_csv(emergedSmpAnScaled, 
+          file = here("analysis/data/derived_data/sample_size_emerged_scaled.csv"))
+
+# GoF DF for the cellSum output, scaled
+write_csv(cellSumSmpAnScaled, 
+          file = here("analysis/data/derived_data/sample_size_cellSum_scaled.csv"))
+
+
+
+```
+
+
+
+
+

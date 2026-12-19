@@ -1,0 +1,386 @@
+---
+title: "sample_size_visualizations"
+format: html
+echo: false
+---
+
+# Visualizations for the sample size analysis, scaled and non-scaled
+
+## Loading in libraries ad source code
+
+```{r}
+library(tidyverse)
+library(here)
+
+source(here("analysis/sample_size_visualizations.R"))
+```
+
+## Reading in csv files
+
+```{r}
+sampleAnalysisGoFNesting <- read_csv(file = here("analysis/data/derived_data/sample_size_nesting.csv"))
+nestSmpAnScaled<- read_csv(file = here("analysis/data/derived_data/sample_size_nesting_scaled.csv"))
+
+sampleAnalysisGoFEmerged<- read_csv(file = here("analysis/data/derived_data/sample_size_emerged.csv"))
+emergedSmpAnScaled<- read_csv(file = here("analysis/data/derived_data/sample_size_emerged_scaled.csv"))
+
+sampleAnalysisGoFCellSum<- read_csv(file = here("analysis/data/derived_data/sample_size_cellSum.csv"))
+cellSumSmpAnScaled<- read_csv(file = here("analysis/data/derived_data/sample_size_cellSum_scaled.csv"))
+
+
+```
+
+### NRMSE
+
+#### Nesting bees per day sample analysis
+
+```{r}
+
+
+nestingSampleAnalysisGraphNRMSE
+
+
+nestingRawSampleAnalysisNRMSE
+
+
+nestingVioSampleAnalysisNRMSE
+
+```
+
+##### Scaled sample sizes to 100
+
+```{r}
+
+nestingSmpAnGraphNRMSEScaled
+
+
+nestingRawSmpAnGraphNRMSEScaled
+
+
+nestingVioSmpAnGraphNRMSEScaled
+```
+
+Stability for 40 samples or more
+
+#### Emerged bees per year sample analysis
+
+```{r}
+
+emergedSampleAnalysisGraphNRMSE
+
+
+emergedRawSampleAnalysisNRMSE
+
+
+emergedVioSampleAnalysisNRMSE
+
+```
+
+##### Scaled sample sizes to 100
+
+```{r}
+
+emergedSmpAnGraphNRMSEScaled
+
+
+emergedRawSmpAnGraphNRMSEScaled
+
+
+emergedVioSmpAnGraphNRMSEScaled
+```
+
+
+
+#### Cell sum per day sample analysis
+
+```{r}
+
+cellSumSampleAnalysisGraphNRMSE
+
+
+cellSumRawSampleAnalysisNRMSE
+
+
+cellSumVioSampleAnalysisNRMSE
+
+```
+
+##### Scaled sample sizes to 100
+
+```{r}
+
+cellSumSmpAnGraphNRMSEScaled
+
+
+cellSumRawSmpAnGraphNRMSEScaled
+
+
+cellSumVioSmpAnGraphNRMSEScaled
+```
+
+### NMAE
+
+#### Nesting bees per day sample analysis
+
+```{r}
+
+nestingSampleAnalysisGraphNMAE
+
+
+nestingRawSampleAnalysisNMAE
+
+
+nestingVioSampleAnalysisNMAE
+
+```
+
+##### Scaled sample sizes to 100
+
+```{r}
+
+nestingSmpAnGraphNMAEScaled
+
+
+nestingRawSmpAnGraphNMAEScaled
+
+
+nestingVioSmpAnGraphNMAEScaled
+```
+
+36 or more samples is stable, anything under starts to vary
+
+#### Emerged bees per year sample analysis
+
+```{r}
+
+emergedSampleAnalysisGraphNMAE
+
+
+emergedRawSampleAnalysisNMAE
+
+
+emergedVioSampleAnalysisNMAE
+
+```
+
+##### Scaled sample sizes to 100
+
+```{r}
+
+emergedSmpAnGraphNMAEScaled
+
+
+emergedRawSmpAnGraphNMAEScaled
+
+
+emergedVioSmpAnGraphNMAEScaled
+```
+
+60 samples or more is stable, anything under starts to vary
+
+#### Cell sum per day sample analysis
+
+```{r}
+
+cellSumSampleAnalysisGraphNMAE
+
+
+
+cellSumRawSampleAnalysisNMAE
+
+
+
+cellSumVioSampleAnalysisNMAE
+```
+
+##### Scaled sample sizes to 100
+
+```{r}
+
+cellSumSmpAnGraphNMAEScaled
+
+
+cellSumRawSmpAnGraphNMAEScaled
+
+
+cellSumVioSmpAnGraphNMAEScaled
+```
+
+48 samples or more is stable, anything other is varied
+
+### ME
+
+#### Nesting bees per day sample analysis
+
+```{r}
+
+
+
+nestingSampleAnalysisGraphME
+
+
+
+nestingRawSampleAnalysisME
+
+
+nestingVioSampleAnalysisME
+
+```
+
+##### Scaled sample sizes to 100
+
+```{r}
+
+nestingSmpAnGraphMEScaled
+
+
+nestingRawSmpAnGraphMEScaled
+
+
+nestingVioSmpAnGraphMEScaled
+```
+
+
+
+#### Emerged bees per year sample analysis
+
+```{r}
+
+emergedSampleAnalysisGraphME
+
+
+emergedRawSampleAnalysisME
+
+
+emergedVioSampleAnalysisME
+
+
+```
+
+##### Scaled samples to 100
+
+```{r}
+
+emergedSmpAnGraphMEScaled
+
+
+emergedRawSmpAnGraphMEScaled
+
+
+emergedVioSmpAnGraphMEScaled
+```
+
+60 samples or more is stable, generally lots of outliers
+
+#### Cell sum per day sample analysis
+
+```{r}
+
+cellSumSampleAnalysisGraphME
+
+
+cellSumRawSampleAnalysisME
+
+
+cellSumVioSampleAnalysisME
+```
+
+##### Scales samples to 100
+
+```{r}
+
+cellSumSmpAnGraphMEScaled
+
+
+cellSumRawSmpAnGraphMEScaled
+
+
+cellSumVioSmpAnGraphMEScaled
+```
+
+34 samples or more is stable
+
+### RSR
+
+#### Nesting bees per day sample analysis
+
+```{r}
+
+
+nestingSampleAnalysisGraphRSR
+
+
+nestingRawSampleAnalysisRSR
+
+
+nestingVioSampleAnalysisRSR
+```
+
+##### Scaling samples to 100
+
+```{r}
+
+nestingSmpAnGraphRSRScaled
+
+
+nestingRawSmpAnGraphRSRScaled
+
+
+nestingVioSmpAnGraphRSRScaled
+```
+
+38 samples or more is stable, then starts to vary
+
+#### Emerged bees per year sample analysis
+
+```{r}
+
+emergedSampleAnalysisGraphRSR
+
+
+emergedRawSampleAnalysisRSR
+
+
+emergedVioSampleAnalysisRSR
+```
+
+##### Scaled samples to 100
+
+```{r}
+
+emergedSmpAnGraphRSRScaled
+
+
+emergedRawSmpAnGraphRSRScaled
+
+
+emergedVioSmpAnGraphRSRScaled
+```
+
+60 samples or more is stable, then starts to vary
+
+#### Cell sum per day sample analysis
+
+```{r}
+
+cellSumSampleAnalysisGraphRSR
+
+
+cellSumRawSampleAnalysisRSR
+
+
+cellSumVioSampleAnalysisRSR
+```
+
+##### Scaled samples to 100
+
+```{r}
+
+cellSumSmpAnGraphRSRScaled
+
+
+cellSumRawSmpAnGraphRSRScaled
+
+
+cellSumVioSmpAnGraphRSRScaled
+```

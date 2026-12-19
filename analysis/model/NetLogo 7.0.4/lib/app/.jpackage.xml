@@ -1,0 +1,8 @@
+<?xml version="1.0" ?>
+<jpackage-state version="17.0.2" platform="linux">
+  <app-version>1.0</app-version>
+  <main-launcher>NetLogo</main-launcher>
+  <signed>false</signed>
+  <add-launcher>NetLogo3D</add-launcher>
+  <add-launcher>HubNetClient</add-launcher>
+  <add-launcher>BehaviorSearch</add-launcher></jpackage-state>

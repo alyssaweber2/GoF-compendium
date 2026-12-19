@@ -1,0 +1,143 @@
+---
+title: "01_nlrx_raw_data"
+format: html
+---
+
+# Configuring nlrx experiment and model run setups
+
+
+## Loading libraries
+```{r}
+library(nlrx)
+library(tidyverse)
+library(viridisLite)
+library(patchwork)
+library(here)
+```
+
+## nlrx paths and experiment setup
+```{r}
+#Sys.setenv(NETLOGO_HOME = "analysis/model/Netlogo-7.0.4/")
+
+# netlogopath <- file.path("/home/alyssaweber/NetLogo-7.0.4")
+netlogopath <- here("analysis/model/NetLogo 7.0.4/")
+# modelpath <- file.path("/home/alyssaweber/Documents/Masters/Thesis/SolBeePop/SolBeePop_ecotox.nlogox")
+modelpath <- here("analysis/model/SolBeePop_Updated/SolBeePop_updated.nlogox")
+outpath <- here("analysis/data/raw_data/nlrxOutput/")
+
+# 100 Model runs (100 samples, 1 nlrx seed) ----
+
+nl100 <- nl(nlversion = "7.0.4", 
+            nlpath = netlogopath,
+            modelpath = modelpath,
+            jvmmem = 1024)
+
+
+# This is the experimental setup for all the default values for O. bicornis
+nl100@experiment <- experiment(expname = "test-100-runs",
+                               outpath = outpath,
+                               tickmetrics = "true",
+                               idsetup = "setup",
+                               idgo = "go",
+                               runtime = (365 * 8),
+                               evalticks = seq(from = 1, to = (365 * 8), by = 1),
+                               metrics = c("bees.emerged.yr",
+                                           "bees.nesting",
+                                           "sum.cells.today",
+                                           "bees.nesting.today"),
+                               variables = list(
+                                 "RndSeed" = list(min = 1, max =  200, qfun = "qunif")
+                               ),
+                               constants = list("Species" = "O.bicornis", 
+                                                "Start.day" = 1,
+                                                "Voltinism" = "univoltine",
+                                                "Initial.num.m" =  200,
+                                                "Initial.num.f" = 200,
+                                                "Initial.stage" = "cocoon",
+                                                "Initial.age" = 200,
+                                                "MultiYearInput" = FALSE, 
+                                                "List.input.floral" = "NA",
+                                                "Num.repeat.yr" = 10,
+                                                "input.floral" = "Floral_generic_optimal.csv",
+                                                "stoch.crop.forag" = FALSE,
+                                                "Density.dep" = TRUE,
+                                                "DD.thresh.s" = 250,
+                                                "DD.max.cells.s" = 2500,
+                                                "DD.funct" = "linear",
+                                                "DD.log.slope" = 2,
+                                                "day.emerge.f" = 105,
+                                                "var.emerge.f" = 3,
+                                                "day.emerge.m" = 91,
+                                                "var.emerge.m" = 2,
+                                                "latest.emerge" = 365,
+                                                "dev.egg" = 8,
+                                                "dev.larva" = 32,
+                                                "dev.cocoon" = 68,
+                                                "t.maturation" = 3,
+                                                "m.life" = 14,
+                                                "max.nesting.life" = 36,
+                                                "p.max.nesting.life" = 0.04,
+                                                "max.f.ratio" = 0.59,
+                                                "max.cells" = 2,
+                                                "max.survival.e.f" = 0.74,
+                                                "max.survival.e.m" = 0.74,
+                                                "emerged.survival" = 0.544,
+                                                "a.cell.age" = -0.006,
+                                                "a.sex.age" = -0.0406,
+                                                "a.size.age" = -0.003,
+                                                "a.cell.resource" = 0.94,
+                                                "a.sex.resource" = 0.42,
+                                                "a.size.resource" = 0.114,
+                                                "Effects" = FALSE,
+                                                "ad.nectar.cons" = 208.34,
+                                                "ad.pollen.cons" = 11.6,
+                                                "k_CA" = 0.4,
+                                                "Transfer.mat.adult" = TRUE,
+                                                "ad.ET" = 0.072,
+                                                "TC_soil" = 0.5,
+                                                "TC_leaf" = 0.5,
+                                                "Exposure.resting.soil" = FALSE,
+                                                "GUTS" = "GUTS-IT",
+                                                "t.guts" = 10,
+                                                "kd_SD" = 0.39,
+                                                "bw_SD" = 0.014,
+                                                "mw_SD" = 13,
+                                                "kd_IT" = 0.012,
+                                                "mw_IT" = 2.4,
+                                                "Fs_IT" = 3,
+                                                "nectar_prop" = 0.78,
+                                                "weight.prov" = 306,
+                                                "Transfer.mat.dev" = TRUE,
+                                                "SM" = 187,
+                                                "F" = 0,
+                                                "SA_i" = 0,
+                                                "dr.intercept" = 1.1534,
+                                                "dr.slope" = -0.7876
+                               )
+)
+
+
+set.seed(2)
+nl100@simdesign <- simdesign_lhs(
+  nl = nl100,
+  samples = 100,
+  nseeds = 1,
+  precision = 3
+)
+
+eval_variables_constants(nl100)
+```
+
+## Running experiment to attain 100 model run pool
+```{r}
+results100 <- run_nl_all(nl100)
+
+# Attach results to nl object:
+setsim(nl100, "simoutput") <- results100
+
+# Write output to outpath of experiment within nl
+write_simoutput(nl100)
+```
+
+
+

@@ -1,1 +1,2 @@
 analysis/data/raw_data/nlrxOutput/test-100-runs_lhs.csv filter=lfs diff=lfs merge=lfs -text
+analysis/model/NetLogo[[:space:]]7.0.4/lib/runtime/lib/modules filter=lfs diff=lfs merge=lfs -text

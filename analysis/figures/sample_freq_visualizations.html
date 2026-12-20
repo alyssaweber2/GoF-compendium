@@ -151,10 +151,11 @@ dbl (3): run, samplingInterval, value
 </section>
 <section id="boxplots-scatter-plots-and-violin-plots-for-each-gof-and-each-output" class="level2">
 <h2 class="anchored" data-anchor-id="boxplots-scatter-plots-and-violin-plots-for-each-gof-and-each-output">boxplots, scatter plots, and violin plots for each GoF and each output</h2>
-<section id="nrmse" class="level3">
-<h3 class="anchored" data-anchor-id="nrmse">NRMSE</h3>
-<section id="nesting-bees-per-day-sample-analysis" class="level4">
-<h4 class="anchored" data-anchor-id="nesting-bees-per-day-sample-analysis">Nesting bees per day sample analysis</h4>
+<p>For each GoF and each focused model output, the model pool of 100 model runs was sampled using different sampling frequencies spanning from daily sampling to every 50 days. The GoFs were calculated and compared.</p>
+<section id="summarized" class="level3">
+<h3 class="anchored" data-anchor-id="summarized"><strong>Summarized</strong></h3>
+<section id="nesting" class="level4">
+<h4 class="anchored" data-anchor-id="nesting">Nesting</h4>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -165,6 +166,12 @@ dbl (3): run, samplingInterval, value
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Ignoring unknown labels:
+• fill : "Sample Interval"
+Ignoring unknown labels:
+• fill : "Sample Interval"
+Ignoring unknown labels:
+• fill : "Sample Interval"
+Ignoring unknown labels:
 • fill : "Sample Interval"</code></pre>
 </div>
 <div class="cell-output-display">
@@ -182,10 +189,9 @@ dbl (3): run, samplingInterval, value
 </div>
 </div>
 </div>
-<p>Cut-off around 25 timestep sampling frequency</p>
 </section>
-<section id="emerged-bees-per-year-sample-analysis" class="level4">
-<h4 class="anchored" data-anchor-id="emerged-bees-per-year-sample-analysis">Emerged bees per year sample analysis</h4>
+<section id="emerged" class="level4">
+<h4 class="anchored" data-anchor-id="emerged">Emerged</h4>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -196,6 +202,12 @@ dbl (3): run, samplingInterval, value
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Ignoring unknown labels:
+• fill : "Sample Interval"
+Ignoring unknown labels:
+• fill : "Sample Interval"
+Ignoring unknown labels:
+• fill : "Sample Interval"
+Ignoring unknown labels:
 • fill : "Sample Interval"</code></pre>
 </div>
 <div class="cell-output-display">
@@ -214,11 +226,17 @@ dbl (3): run, samplingInterval, value
 </div>
 </div>
 </section>
-<section id="cell-sum-per-day-sample-analysis" class="level4">
-<h4 class="anchored" data-anchor-id="cell-sum-per-day-sample-analysis">Cell sum per day sample analysis</h4>
+<section id="cell-sum" class="level4">
+<h4 class="anchored" data-anchor-id="cell-sum">Cell Sum</h4>
 <div class="cell">
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: Removed 216 rows containing non-finite outside the scale range
+(`stat_boxplot()`).
+Removed 216 rows containing non-finite outside the scale range
+(`stat_boxplot()`).
+Removed 216 rows containing non-finite outside the scale range
+(`stat_boxplot()`).
+Removed 216 rows containing non-finite outside the scale range
 (`stat_boxplot()`).</code></pre>
 </div>
 <div class="cell-output-display">
@@ -227,6 +245,30 @@ dbl (3): run, samplingInterval, value
 <p><img src="sample_freq_visualizations_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Ignoring unknown labels:
+• fill : "Sample Interval"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Removed 216 rows containing missing values or values outside the scale range
+(`geom_point()`).</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Ignoring unknown labels:
+• fill : "Sample Interval"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Removed 216 rows containing missing values or values outside the scale range
+(`geom_point()`).</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Ignoring unknown labels:
+• fill : "Sample Interval"</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Removed 216 rows containing missing values or values outside the scale range
+(`geom_point()`).</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Ignoring unknown labels:
@@ -247,6 +289,14 @@ dbl (3): run, samplingInterval, value
 <pre><code>Warning: Removed 216 rows containing non-finite outside the scale range
 (`stat_ydensity()`).</code></pre>
 </div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Removed 216 rows containing non-finite outside the scale range
+(`stat_ydensity()`).
+Removed 216 rows containing non-finite outside the scale range
+(`stat_ydensity()`).
+Removed 216 rows containing non-finite outside the scale range
+(`stat_ydensity()`).</code></pre>
+</div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -255,13 +305,12 @@ dbl (3): run, samplingInterval, value
 </div>
 </div>
 </div>
-<p>Sample freq. at 14 timesteps and below remains stable, hiccup around intervals 15-17, then better again until 22 timesteps interval</p>
 </section>
 </section>
-<section id="nmae" class="level3">
-<h3 class="anchored" data-anchor-id="nmae">NMAE</h3>
-<section id="nesting-bees-per-day-sample-analysis-1" class="level4">
-<h4 class="anchored" data-anchor-id="nesting-bees-per-day-sample-analysis-1">Nesting bees per day sample analysis</h4>
+<section id="nrmse" class="level3">
+<h3 class="anchored" data-anchor-id="nrmse">NRMSE</h3>
+<section id="nesting-bees-per-day-sample-analysis" class="level4">
+<h4 class="anchored" data-anchor-id="nesting-bees-per-day-sample-analysis">Nesting bees per day sample analysis</h4>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -289,10 +338,10 @@ dbl (3): run, samplingInterval, value
 </div>
 </div>
 </div>
-<p>Timestep interval 31 and under remains stable</p>
+<p>Cut-off around 25 timestep sampling frequency</p>
 </section>
-<section id="emerged-bees-per-year-sample-analysis-1" class="level4">
-<h4 class="anchored" data-anchor-id="emerged-bees-per-year-sample-analysis-1">Emerged bees per year sample analysis</h4>
+<section id="emerged-bees-per-year-sample-analysis" class="level4">
+<h4 class="anchored" data-anchor-id="emerged-bees-per-year-sample-analysis">Emerged bees per year sample analysis</h4>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -321,8 +370,8 @@ dbl (3): run, samplingInterval, value
 </div>
 </div>
 </section>
-<section id="cell-sum-per-day-sample-analysis-1" class="level4">
-<h4 class="anchored" data-anchor-id="cell-sum-per-day-sample-analysis-1">Cell sum per day sample analysis</h4>
+<section id="cell-sum-per-day-sample-analysis" class="level4">
+<h4 class="anchored" data-anchor-id="cell-sum-per-day-sample-analysis">Cell sum per day sample analysis</h4>
 <div class="cell">
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: Removed 216 rows containing non-finite outside the scale range
@@ -362,13 +411,13 @@ dbl (3): run, samplingInterval, value
 </div>
 </div>
 </div>
-<p>Remains stable with 14 timestep intervals and under, also from 18-22 timestep sampling frequencies</p>
+<p>Sample freq. at 14 timesteps and below remains stable, hiccup around intervals 15-17, then better again until 22 timesteps interval</p>
 </section>
 </section>
-<section id="me" class="level3">
-<h3 class="anchored" data-anchor-id="me">ME</h3>
-<section id="nesting-bees-per-day-sample-analysis-2" class="level4">
-<h4 class="anchored" data-anchor-id="nesting-bees-per-day-sample-analysis-2">Nesting bees per day sample analysis</h4>
+<section id="nmae" class="level3">
+<h3 class="anchored" data-anchor-id="nmae">NMAE</h3>
+<section id="nesting-bees-per-day-sample-analysis-1" class="level4">
+<h4 class="anchored" data-anchor-id="nesting-bees-per-day-sample-analysis-1">Nesting bees per day sample analysis</h4>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -396,10 +445,10 @@ dbl (3): run, samplingInterval, value
 </div>
 </div>
 </div>
-<p>Remains stable throughout with some outlying spreads at 45 and 50 timestep sampling frequencies</p>
+<p>Timestep interval 31 and under remains stable</p>
 </section>
-<section id="emerged-bees-per-year-sample-analysis-2" class="level4">
-<h4 class="anchored" data-anchor-id="emerged-bees-per-year-sample-analysis-2">Emerged bees per year sample analysis</h4>
+<section id="emerged-bees-per-year-sample-analysis-1" class="level4">
+<h4 class="anchored" data-anchor-id="emerged-bees-per-year-sample-analysis-1">Emerged bees per year sample analysis</h4>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -427,10 +476,9 @@ dbl (3): run, samplingInterval, value
 </div>
 </div>
 </div>
-<p>Many outliers in every sampling frequency, trend is stable generally with 49 and 50 timestep intervals a bit less stable</p>
 </section>
-<section id="cell-sum-per-day-sample-analysis-2" class="level4">
-<h4 class="anchored" data-anchor-id="cell-sum-per-day-sample-analysis-2">Cell sum per day sample analysis</h4>
+<section id="cell-sum-per-day-sample-analysis-1" class="level4">
+<h4 class="anchored" data-anchor-id="cell-sum-per-day-sample-analysis-1">Cell sum per day sample analysis</h4>
 <div class="cell">
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: Removed 216 rows containing non-finite outside the scale range
@@ -470,13 +518,13 @@ dbl (3): run, samplingInterval, value
 </div>
 </div>
 </div>
-<p>Stability until 24 timestep sampling frequencies with more outliers at 16 timestep sampling frequency</p>
+<p>Remains stable with 14 timestep intervals and under, also from 18-22 timestep sampling frequencies</p>
 </section>
 </section>
-<section id="rsr" class="level3">
-<h3 class="anchored" data-anchor-id="rsr">RSR</h3>
-<section id="nesting-bees-per-day-sample-analysis-3" class="level4">
-<h4 class="anchored" data-anchor-id="nesting-bees-per-day-sample-analysis-3">Nesting bees per day sample analysis</h4>
+<section id="me" class="level3">
+<h3 class="anchored" data-anchor-id="me">ME</h3>
+<section id="nesting-bees-per-day-sample-analysis-2" class="level4">
+<h4 class="anchored" data-anchor-id="nesting-bees-per-day-sample-analysis-2">Nesting bees per day sample analysis</h4>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -504,10 +552,10 @@ dbl (3): run, samplingInterval, value
 </div>
 </div>
 </div>
-<p>Stability up until 18 timestep sampling frequency</p>
+<p>Remains stable throughout with some outlying spreads at 45 and 50 timestep sampling frequencies</p>
 </section>
-<section id="emerged-bees-per-year-sample-analysis-3" class="level4">
-<h4 class="anchored" data-anchor-id="emerged-bees-per-year-sample-analysis-3">Emerged bees per year sample analysis</h4>
+<section id="emerged-bees-per-year-sample-analysis-2" class="level4">
+<h4 class="anchored" data-anchor-id="emerged-bees-per-year-sample-analysis-2">Emerged bees per year sample analysis</h4>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -535,10 +583,10 @@ dbl (3): run, samplingInterval, value
 </div>
 </div>
 </div>
-<p>Generally stable up until 33 timestep sampling frequency, very stable up until 13 timestep sampling frequency</p>
+<p>Many outliers in every sampling frequency, trend is stable generally with 49 and 50 timestep intervals a bit less stable</p>
 </section>
-<section id="cell-sum-per-day-sample-analysis-3" class="level4">
-<h4 class="anchored" data-anchor-id="cell-sum-per-day-sample-analysis-3">Cell sum per day sample analysis</h4>
+<section id="cell-sum-per-day-sample-analysis-2" class="level4">
+<h4 class="anchored" data-anchor-id="cell-sum-per-day-sample-analysis-2">Cell sum per day sample analysis</h4>
 <div class="cell">
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: Removed 216 rows containing non-finite outside the scale range
@@ -578,13 +626,13 @@ dbl (3): run, samplingInterval, value
 </div>
 </div>
 </div>
-<p>Stable up until 13 timestep sampling frequencies, more variation fro,m 14-18, then stabilizes from 18-22 timestep sampling frequencies.</p>
+<p>Stability until 24 timestep sampling frequencies with more outliers at 16 timestep sampling frequency</p>
 </section>
 </section>
-<section id="summarized" class="level3">
-<h3 class="anchored" data-anchor-id="summarized"><strong>Summarized</strong></h3>
-<section id="nesting" class="level4">
-<h4 class="anchored" data-anchor-id="nesting">Nesting</h4>
+<section id="rsr" class="level3">
+<h3 class="anchored" data-anchor-id="rsr">RSR</h3>
+<section id="nesting-bees-per-day-sample-analysis-3" class="level4">
+<h4 class="anchored" data-anchor-id="nesting-bees-per-day-sample-analysis-3">Nesting bees per day sample analysis</h4>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -595,12 +643,6 @@ dbl (3): run, samplingInterval, value
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Ignoring unknown labels:
-• fill : "Sample Interval"
-Ignoring unknown labels:
-• fill : "Sample Interval"
-Ignoring unknown labels:
-• fill : "Sample Interval"
-Ignoring unknown labels:
 • fill : "Sample Interval"</code></pre>
 </div>
 <div class="cell-output-display">
@@ -618,9 +660,10 @@ Ignoring unknown labels:
 </div>
 </div>
 </div>
+<p>Stability up until 18 timestep sampling frequency</p>
 </section>
-<section id="emerged" class="level4">
-<h4 class="anchored" data-anchor-id="emerged">Emerged</h4>
+<section id="emerged-bees-per-year-sample-analysis-3" class="level4">
+<h4 class="anchored" data-anchor-id="emerged-bees-per-year-sample-analysis-3">Emerged bees per year sample analysis</h4>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -631,12 +674,6 @@ Ignoring unknown labels:
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Ignoring unknown labels:
-• fill : "Sample Interval"
-Ignoring unknown labels:
-• fill : "Sample Interval"
-Ignoring unknown labels:
-• fill : "Sample Interval"
-Ignoring unknown labels:
 • fill : "Sample Interval"</code></pre>
 </div>
 <div class="cell-output-display">
@@ -654,18 +691,13 @@ Ignoring unknown labels:
 </div>
 </div>
 </div>
+<p>Generally stable up until 33 timestep sampling frequency, very stable up until 13 timestep sampling frequency</p>
 </section>
-<section id="cell-sum" class="level4">
-<h4 class="anchored" data-anchor-id="cell-sum">Cell Sum</h4>
+<section id="cell-sum-per-day-sample-analysis-3" class="level4">
+<h4 class="anchored" data-anchor-id="cell-sum-per-day-sample-analysis-3">Cell sum per day sample analysis</h4>
 <div class="cell">
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: Removed 216 rows containing non-finite outside the scale range
-(`stat_boxplot()`).
-Removed 216 rows containing non-finite outside the scale range
-(`stat_boxplot()`).
-Removed 216 rows containing non-finite outside the scale range
-(`stat_boxplot()`).
-Removed 216 rows containing non-finite outside the scale range
 (`stat_boxplot()`).</code></pre>
 </div>
 <div class="cell-output-display">
@@ -674,30 +706,6 @@ Removed 216 rows containing non-finite outside the scale range
 <p><img src="sample_freq_visualizations_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Ignoring unknown labels:
-• fill : "Sample Interval"</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: Removed 216 rows containing missing values or values outside the scale range
-(`geom_point()`).</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Ignoring unknown labels:
-• fill : "Sample Interval"</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: Removed 216 rows containing missing values or values outside the scale range
-(`geom_point()`).</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Ignoring unknown labels:
-• fill : "Sample Interval"</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: Removed 216 rows containing missing values or values outside the scale range
-(`geom_point()`).</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Ignoring unknown labels:
@@ -718,14 +726,6 @@ Removed 216 rows containing non-finite outside the scale range
 <pre><code>Warning: Removed 216 rows containing non-finite outside the scale range
 (`stat_ydensity()`).</code></pre>
 </div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: Removed 216 rows containing non-finite outside the scale range
-(`stat_ydensity()`).
-Removed 216 rows containing non-finite outside the scale range
-(`stat_ydensity()`).
-Removed 216 rows containing non-finite outside the scale range
-(`stat_ydensity()`).</code></pre>
-</div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -734,6 +734,7 @@ Removed 216 rows containing non-finite outside the scale range
 </div>
 </div>
 </div>
+<p>Stable up until 13 timestep sampling frequencies, more variation fro,m 14-18, then stabilizes from 18-22 timestep sampling frequencies.</p>
 </section>
 </section>
 </section>

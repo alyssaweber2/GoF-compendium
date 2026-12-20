@@ -31,7 +31,7 @@ cellSumSmpAnScaled<- read_csv(file = here("analysis/data/derived_data/sample_siz
 
 ```
 
-
+This analysis took sample sizes of varying size all sampled daily and compared the GoF metrics between varied sample sizes. There is a regular analysis, where only the number of data points per sample size is included (4 model runs for saample 4 size, but 100 model runs for sample size 100), and there is a scaled analysis, were sampling instances were repeated so there are 100 model runs/ data points to graph, keeping all compared data balanced. Sample  sizes that evenly fit into 100 were able to be sampled for the scaled analysis.
 
 ### Summarized
 

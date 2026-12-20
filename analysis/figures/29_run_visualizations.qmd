@@ -18,6 +18,7 @@ source(here("analysis/functions/plot/29_run_timing_visualizations.R"))
 ```
 
 ## Stochastic Analysis Summarized
+In this analysis, 29 instances of not-ideal sampling were taken (5 model runs/samples, sampled every 30 days) all stochastically to see how much each sample instance varies by randomness.
 
 ##### Nesting
 
@@ -48,6 +49,7 @@ source(here("analysis/functions/plot/29_run_timing_visualizations.R"))
 
 ```
 ## Time Shift Analysis Summarized
+This analysis takes the same 29 sampling instances of not-ideal sampling, but shifts the timestep that is sampled on by 1 for each sampling instance. For example, instance once samples on timestep 30, 60, 90, etc. Sampling instance 2 samples on day 31, 61, 91, etc. GoFs were calculated and compared per model output.
 
 ##### Nesting
 

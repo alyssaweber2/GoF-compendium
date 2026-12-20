@@ -26,6 +26,62 @@ sampleFreqCellSumComb<- read_csv(here("analysis/data/derived_data/sample_freq_ce
 ```
 
 ## boxplots, scatter plots, and violin plots for each GoF and each output
+For each GoF and each focused model output, the model pool of 100 model runs was sampled using different sampling frequencies spanning from daily sampling to every 50 days. The GoFs were calculated and compared.
+
+### **Summarized**
+
+#### Nesting
+
+```{r}
+
+# Boxplots
+(nestingSampleFreqGraphNRMSE + nestingSampleFreqGraphNMAE) /
+  (nestingSampleFreqGraphME + nestingSampleFreqGraphME)
+
+# Raw data
+(nestingRawSampleFreqNRMSE + nestingRawSampleFreqNMAE) / 
+  (nestingRawSampleFreqME + nestingRawSampleFreqRSR)
+
+# Violin plots
+(nestingVioSampleFreqNRMSE + nestingVioSampleFreqNMAE) / 
+  (nestingVioSampleFreqME + nestingVioSampleFreqRSR)
+
+```
+
+#### Emerged
+
+```{r}
+
+# Boxplots
+(emergedSampleFreqGraphNRMSE + emergedSampleFreqGraphNMAE) /
+  (emergedSampleFreqGraphME + emergedSampleFreqGraphME)
+
+# Raw data
+(emergedRawSampleFreqNRMSE + emergedRawSampleFreqNMAE) / 
+  (emergedRawSampleFreqME + emergedRawSampleFreqRSR)
+
+# Violin plots
+(emergedVioSampleFreqNRMSE + emergedVioSampleFreqNMAE) / 
+  (emergedVioSampleFreqME + emergedVioSampleFreqRSR)
+```
+
+#### Cell Sum
+
+```{r}
+
+# Boxplots
+(cellSumSampleFreqGraphNRMSE + cellSumSampleFreqGraphNMAE) /
+  (cellSumSampleFreqGraphME + cellSumSampleFreqGraphME)
+
+
+# Raw data
+(cellSumRawSampleFreqNRMSE + cellSumRawSampleFreqNMAE) / 
+  (cellSumRawSampleFreqME + cellSumRawSampleFreqRSR)
+
+# Violin plots
+(cellSumVioSampleFreqNRMSE + cellSumVioSampleFreqNMAE) / 
+  (cellSumVioSampleFreqME + cellSumVioSampleFreqRSR)
+```
 
 ### NRMSE
 
@@ -231,59 +287,6 @@ cellSumVioSampleFreqRSR
 
 Stable up until 13 timestep sampling frequencies, more variation fro,m 14-18, then stabilizes from 18-22 timestep sampling frequencies.
 
-### **Summarized**
 
-#### Nesting
-
-```{r}
-
-# Boxplots
-(nestingSampleFreqGraphNRMSE + nestingSampleFreqGraphNMAE) /
-  (nestingSampleFreqGraphME + nestingSampleFreqGraphME)
-
-# Raw data
-(nestingRawSampleFreqNRMSE + nestingRawSampleFreqNMAE) / 
-  (nestingRawSampleFreqME + nestingRawSampleFreqRSR)
-
-# Violin plots
-(nestingVioSampleFreqNRMSE + nestingVioSampleFreqNMAE) / 
-  (nestingVioSampleFreqME + nestingVioSampleFreqRSR)
-
-```
-
-#### Emerged
-
-```{r}
-
-# Boxplots
-(emergedSampleFreqGraphNRMSE + emergedSampleFreqGraphNMAE) /
-  (emergedSampleFreqGraphME + emergedSampleFreqGraphME)
-
-# Raw data
-(emergedRawSampleFreqNRMSE + emergedRawSampleFreqNMAE) / 
-  (emergedRawSampleFreqME + emergedRawSampleFreqRSR)
-
-# Violin plots
-(emergedVioSampleFreqNRMSE + emergedVioSampleFreqNMAE) / 
-  (emergedVioSampleFreqME + emergedVioSampleFreqRSR)
-```
-
-#### Cell Sum
-
-```{r}
-
-# Boxplots
-(cellSumSampleFreqGraphNRMSE + cellSumSampleFreqGraphNMAE) /
-  (cellSumSampleFreqGraphME + cellSumSampleFreqGraphME)
-
-
-# Raw data
-(cellSumRawSampleFreqNRMSE + cellSumRawSampleFreqNMAE) / 
-  (cellSumRawSampleFreqME + cellSumRawSampleFreqRSR)
-
-# Violin plots
-(cellSumVioSampleFreqNRMSE + cellSumVioSampleFreqNMAE) / 
-  (cellSumVioSampleFreqME + cellSumVioSampleFreqRSR)
-```
 
 

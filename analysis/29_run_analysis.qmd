@@ -1,0 +1,169 @@
+---
+title: "29_run_analysis"
+format: html
+---
+
+# 29 run analysis with stochasticity and sampling day time shift
+
+## loading libraries
+```{r}
+library(tidyverse)
+library(nlrx)
+library(here)
+
+source(here("analysis/functions/calcGoFs.R"))
+source(here("analysis/functions/sampling.R"))
+```
+
+## Reading in csv files
+```{r}
+modelRunPool <- read_csv(here("analysis/data/raw_data/nlrxOutput/test-100-runs_lhs.csv"))
+```
+
+
+## 
+
+```{r}
+
+# Creation of list objects to store samples in
+multiRunNotIdealListStoch <- list()
+multiRunNotIdealListTime <- list()
+
+multiRunAnalysisTimeNesting <- list()
+multiRunAnalysisTimeEmerged <- list()
+multiRunAnalysisTimeCellSum <- list()
+
+multiRunAnalysisStochNesting <- list()
+multiRunAnalysisStochEmerged <- list()
+multiRunAnalysisStochCellSum <- list()
+
+for(i in 1:29) {
+  
+  # Sampling and storing them into respective indices
+  multiRunNotIdealListStoch[[i]] <- sampling(modelRunPool, 5)
+  multiRunNotIdealListTime[[i]] <- sampling(modelRunPool, 5)
+  
+  # Filtering for sampling every 30  days
+  multiRunNotIdealListStoch[[i]]$sampled <-
+    multiRunNotIdealListStoch[[i]]$sampled |> 
+    filter(timestep %% 30 == 0)
+  # Filtering for sampling every 30 days with the time shift
+  multiRunNotIdealListTime[[i]]$sampled <-
+    multiRunNotIdealListTime[[i]]$sampled |> 
+    filter(timestep %% (30) == (0 + i))
+  
+  sampledDFTime <- multiRunNotIdealListTime[[i]]$sampled
+  outputDFTime <- multiRunNotIdealListTime[[i]]$allOutputs
+  
+  sampledDFStoch <- multiRunNotIdealListStoch[[i]]$sampled
+  outputDFStoch <- multiRunNotIdealListStoch[[i]]$allOutputs
+  
+  # Timing analysis output lists
+  multiRunAnalysisTimeNesting[[i]] <- calcAllGoF(
+    observedDF = sampledDFTime, 
+    observedCol = "nestingSample", 
+    predictedDF = outputDFTime, 
+    predictedCol = "bees.nesting.today")
+  
+  multiRunAnalysisTimeEmerged[[i]] <- calcAllGoF(
+    observedDF = sampledDFTime, 
+    observedCol = "emergedSample", 
+    predictedDF = outputDFTime,
+    predictedCol = "bees.emerged.yr")
+  
+  multiRunAnalysisTimeCellSum[[i]] <- calcAllGoF(
+    observedDF = sampledDFTime, 
+    observedCol = "cellNumSample", 
+    predictedDF = outputDFTime,
+    predictedCol = "sum.cells.today")
+  
+  
+  
+  multiRunAnalysisStochNesting[[i]] <- calcAllGoF(
+    observedDF = sampledDFStoch, 
+    observedCol = "nestingSample", 
+    predictedDF = outputDFStoch, 
+    predictedCol = "bees.nesting.today")
+  
+  multiRunAnalysisStochEmerged[[i]] <- calcAllGoF(
+    observedDF = sampledDFTime, 
+    observedCol = "emergedSample", 
+    predictedDF = outputDFTime,
+    predictedCol = "bees.emerged.yr")
+  
+  multiRunAnalysisStochCellSum[[i]] <- calcAllGoF(
+    observedDF = sampledDFTime, 
+    observedCol = "cellNumSample", 
+    predictedDF = outputDFTime,
+    predictedCol = "sum.cells.today")
+}
+```
+
+### Organizing data for graphing
+
+```{r}
+
+multiRunLists <- list(multiRunAnalysisTimeNesting, 
+                  multiRunAnalysisTimeEmerged, 
+                  multiRunAnalysisTimeCellSum,
+                  multiRunAnalysisStochNesting,
+                  multiRunAnalysisStochEmerged,
+                  multiRunAnalysisStochCellSum)
+
+multiRunAllList <- list()
+
+# Going through the vector of list names
+for(j in seq_along(multiRunLists)) {
+  
+  list_name <- multiRunLists[[j]]
+  
+  # Taking one list and going through the DFs within the list
+  multiRunAnalysisLong <- lapply(seq_along(list_name), function(i) {
+  dfNest <- list_name[[i]] |> 
+    mutate(instance = i) |> 
+    pivot_longer(
+      cols = c("nrmse", "nmae", "me", "rsr"),
+      names_to = "Gof",
+      values_to = "value"
+    ) 
+  dfNest
+})
+
+multiRunAnalysisDF <- bind_rows(multiRunAnalysisLong)
+
+multiRunAllList[[j]] <- multiRunAnalysisDF
+
+}
+
+multiRunGoFTimeNesting <- multiRunAllList[[1]]
+multiRunGoFTimeEmerged <- multiRunAllList[[2]]
+multiRunGoFTimeCellSum <- multiRunAllList[[3]]
+
+multiRunGoFStochNesting <- multiRunAllList[[4]]
+multiRunGoFStochEmerged <- multiRunAllList[[5]]
+multiRunGoFStochCellSum <- multiRunAllList[[6]]
+
+
+```
+
+
+## Saving csvs
+```{r}
+# Stochastic analysis outputs
+write_csv(multiRunGoFStochNesting, 
+          file = here("analysis/data/derived_data/notIdeal_stochastic_nesting.csv"))
+write_csv(multiRunGoFStochEmerged, 
+          file = here("analysis/data/derived_data/notIdeal_stochastic_emerged.csv"))
+write_csv(multiRunGoFStochCellSum, 
+          file = here("analysis/data/derived_data/notIdeal_stochastic_cellSum.csv"))
+
+# Sampling time shift outputs
+write_csv(multiRunGoFTimeNesting,
+          file = here("analysis/data/derived_data/notIdeal_timing_nesting.csv"))
+write_csv(multiRunGoFTimeEmerged,
+          file = here("analysis/data/derived_data/notIdeal_timing_emerged.csv"))
+write_csv(multiRunGoFTimeCellSum,
+          file = here("analysis/data/derived_data/notIdeal_timing_cellSum.csv"))
+
+```
+

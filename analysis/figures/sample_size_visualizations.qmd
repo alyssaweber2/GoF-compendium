@@ -11,8 +11,9 @@ echo: false
 ```{r}
 library(tidyverse)
 library(here)
+library(patchwork)
 
-source(here("analysis/sample_size_visualizations.R"))
+source(here("analysis/functions/plot/sample_size_visualizations.R"))
 ```
 
 ## Reading in csv files
@@ -28,6 +29,108 @@ sampleAnalysisGoFCellSum<- read_csv(file = here("analysis/data/derived_data/samp
 cellSumSmpAnScaled<- read_csv(file = here("analysis/data/derived_data/sample_size_cellSum_scaled.csv"))
 
 
+```
+
+This analysis took sample sizes of varying size all sampled daily and compared the GoF metrics between varied sample sizes. There is a regular analysis, where only the number of data points per sample size is included (4 model runs for saample 4 size, but 100 model runs for sample size 100), and there is a scaled analysis, were sampling instances were repeated so there are 100 model runs/ data points to graph, keeping all compared data balanced. Sample  sizes that evenly fit into 100 were able to be sampled for the scaled analysis.
+
+### Summarized
+
+#### Nesting
+
+```{r}
+
+# Boxplots
+(nestingSampleAnalysisGraphNRMSE + nestingSampleAnalysisGraphNMAE) /
+  (nestingSampleAnalysisGraphME + nestingSampleAnalysisGraphRSR)
+
+# Raw data
+(nestingRawSampleAnalysisNRMSE + nestingRawSampleAnalysisNMAE) /
+  (nestingRawSampleAnalysisME + nestingRawSampleAnalysisRSR)
+
+# Violin plots
+(nestingVioSampleAnalysisNRMSE + nestingVioSampleAnalysisNMAE) /
+  (nestingVioSampleAnalysisME + nestingVioSampleAnalysisRSR)
+```
+
+##### Scaled
+
+```{r}
+# Boxplots
+(nestingSmpAnGraphNRMSEScaled + nestingSmpAnGraphNMAEScaled) /
+  (nestingSmpAnGraphMEScaled + nestingSmpAnGraphRSRScaled)
+
+# Raw data
+(nestingRawSmpAnGraphNRMSEScaled + nestingRawSmpAnGraphNMAEScaled) /
+  (nestingRawSmpAnGraphMEScaled + nestingRawSmpAnGraphRSRScaled)
+
+# Violin plots
+(nestingVioSmpAnGraphNRMSEScaled + nestingVioSmpAnGraphNMAEScaled) /
+  (nestingVioSmpAnGraphMEScaled + nestingVioSmpAnGraphRSRScaled)
+```
+
+#### Emerged
+
+```{r}
+
+# Box plots
+(emergedSampleAnalysisGraphNRMSE + emergedSampleAnalysisGraphNMAE) / (emergedSampleAnalysisGraphME + emergedSampleAnalysisGraphRSR)
+
+# Raw data
+(emergedRawSampleAnalysisNRMSE + emergedRawSampleAnalysisNMAE) /
+  (emergedRawSampleAnalysisME + emergedRawSampleAnalysisRSR)
+
+# Violin plots
+(emergedVioSampleAnalysisNRMSE + emergedVioSampleAnalysisNMAE) /
+  (emergedVioSampleAnalysisME + emergedVioSampleAnalysisRSR)
+
+```
+
+##### Scaled
+
+```{r}
+# Boxplots
+(emergedSmpAnGraphNRMSEScaled + emergedSmpAnGraphNMAEScaled) /
+  (emergedSmpAnGraphMEScaled + emergedSmpAnGraphRSRScaled)
+
+# Raw data
+(emergedRawSmpAnGraphNRMSEScaled + emergedRawSmpAnGraphNMAEScaled) /
+  (emergedRawSmpAnGraphMEScaled + emergedRawSmpAnGraphRSRScaled)
+
+# Violin plots
+(emergedVioSmpAnGraphNRMSEScaled + emergedVioSmpAnGraphNMAEScaled) /
+  (emergedVioSmpAnGraphMEScaled + emergedVioSmpAnGraphRSRScaled)
+```
+
+#### Cell Sum
+
+```{r}
+
+# Boxplots
+(cellSumSampleAnalysisGraphNRMSE + cellSumSampleAnalysisGraphNMAE) / (cellSumSampleAnalysisGraphME + cellSumSampleAnalysisGraphRSR)
+
+# Raw data
+(cellSumRawSampleAnalysisNRMSE + cellSumRawSampleAnalysisNMAE) /
+  (cellSumRawSampleAnalysisME + cellSumRawSampleAnalysisRSR)
+
+# Violin plots
+(cellSumVioSampleAnalysisNRMSE + cellSumVioSampleAnalysisNMAE) /
+  (cellSumVioSampleAnalysisME + cellSumVioSampleAnalysisRSR)
+```
+
+##### Scaled
+
+```{r}
+# Boxplots
+(cellSumSmpAnGraphNRMSEScaled + cellSumSmpAnGraphNMAEScaled) /
+  (cellSumSmpAnGraphMEScaled + cellSumSmpAnGraphRSRScaled)
+
+# Raw data
+(cellSumRawSmpAnGraphNRMSEScaled + cellSumRawSmpAnGraphNMAEScaled) /
+  (cellSumRawSmpAnGraphMEScaled + cellSumRawSmpAnGraphRSRScaled)
+
+# Violin plots
+(cellSumVioSmpAnGraphNRMSEScaled + cellSumVioSmpAnGraphNMAEScaled) /
+  (cellSumVioSmpAnGraphMEScaled + cellSumVioSmpAnGraphRSRScaled)
 ```
 
 ### NRMSE
@@ -384,3 +487,5 @@ cellSumRawSmpAnGraphRSRScaled
 
 cellSumVioSmpAnGraphRSRScaled
 ```
+
+

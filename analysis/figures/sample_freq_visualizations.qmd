@@ -12,7 +12,7 @@ library(tidyverse)
 library(here)
 library(patchwork)
 
-source(here("analysis/sample_freq_visualizations.R"))
+source(here("analysis/functions/plot/sample_freq_visualizations.R"))
 
 ```
 

@@ -1,0 +1,284 @@
+---
+title: "29_run_visualizations"
+format: html
+echo: false
+---
+
+#Visualizations for both stochastic and time shift analyses of not-ideal sampling methods
+
+## Loading in libraries and source code
+```{r}
+library(tidyverse)
+library(patchwork)
+library(here)
+
+source(here("analysis/functions/plot/29_run_stoch_visualizations.R"))
+source(here("analysis/functions/plot/29_run_timing_visualizations.R"))
+
+```
+
+## Stochastic Analysis Summarized
+
+##### Nesting
+
+```{r}
+(nestingmultiRunGraphStochNRMSE + nestingmultiRunGraphStochNMAE) /
+  (nestingmultiRunGraphStochME + nestingmultiRunGraphStochRSR)
+```
+
+
+
+##### Emerged
+
+
+
+```{r}
+(emergedmultiRunGraphStochNRMSE + emergedmultiRunGraphStochNMAE ) /
+  (emergedmultiRunGraphStochME + emergedmultiRunGraphStochRSR)
+```
+
+
+
+##### Cell Sum
+
+```{r}
+
+(cellSummultiRunGraphStochNRMSE + cellSummultiRunGraphStochNMAE ) /
+  ( cellSummultiRunGraphStochME + cellSummultiRunGraphStochRSR )
+
+```
+## Time Shift Analysis Summarized
+
+##### Nesting
+
+```{r}
+(nestingmultiRunGraphTimeNRMSE + nestingmultiRunGraphTimeNMAE ) /
+  (nestingmultiRunGraphTimeME + nestingmultiRunGraphTimeRSR )
+```
+
+
+
+
+##### Emerged
+
+```{r}
+(emergedmultiRunGraphTimeNRMSE + emergedmultiRunGraphTimeNMAE ) /
+  (emergedmultiRunGraphTimeME + emergedmultiRunGraphTimeRSR )
+```
+
+
+
+
+##### Cell Sum
+
+```{r}
+
+(cellSummultiRunGraphTimeNRMSE + cellSummultiRunGraphTimeNMAE ) /
+  (cellSummultiRunGraphTimeME + cellSummultiRunGraphTimeRSR )
+
+```
+
+
+# Stochastic Analysis singular graphs
+
+### NRMSE
+
+##### Nesting bees per day
+
+```{r}
+nestingmultiRunGraphStochNRMSE
+```
+
+
+
+
+##### Emerged bees per year sample analysis
+
+```{r}
+emergedmultiRunGraphStochNRMSE
+```
+
+
+
+##### Cell sum per day sample analysis
+
+```{r}
+cellSummultiRunGraphStochNRMSE
+```
+
+
+### NMAE
+
+##### Nesting bees per day sample analysis
+
+```{r}
+nestingmultiRunGraphStochNMAE
+```
+
+
+##### Emerged bees per year sample analysis
+
+
+```{r}
+emergedmultiRunGraphStochNMAE
+```
+
+
+##### Cell sum per day sample analysis
+
+
+```{r}
+cellSummultiRunGraphStochNMAE
+```
+
+
+### ME
+
+##### Nesting bees per day sample analysis
+
+```{r}
+nestingmultiRunGraphStochME
+```
+
+
+##### Emerged bees per year sample analysis
+
+```{r}
+emergedmultiRunGraphStochME
+```
+
+
+##### Cell sum per day sample analysis
+
+
+```{r}
+cellSummultiRunGraphStochME
+```
+
+
+### RSR
+
+##### Nesting bees per day sample analysis
+
+
+```{r}
+nestingmultiRunGraphStochRSR
+```
+
+
+##### Emerged bees per year sample analysis
+
+```{r}
+emergedmultiRunGraphStochRSR
+```
+
+
+##### Cell sum per day sample analysis
+
+```{r}
+cellSummultiRunGraphStochRSR
+```
+
+## Time shift analysis singular graphs
+
+#### NRMSE
+
+##### Nesting bees per day
+
+```{r}
+nestingmultiRunGraphTimeNRMSE
+```
+
+
+
+##### Emerged bees per year sample analysis
+
+
+```{r}
+emergedmultiRunGraphTimeNRMSE
+```
+
+
+##### Cell sum per day sample analysis
+
+```{r}
+cellSummultiRunGraphTimeNRMSE
+```
+
+
+
+#### NMAE
+
+##### Nesting bees per day sample analysis
+
+```{r}
+nestingmultiRunGraphTimeNMAE
+```
+
+
+
+##### Emerged bees per year sample analysis
+
+```{r}
+emergedmultiRunGraphTimeNMAE
+```
+
+
+##### Cell sum per day sample analysis
+
+
+```{r}
+cellSummultiRunGraphTimeNMAE
+```
+
+
+#### ME
+
+##### Nesting bees per day sample analysis
+
+
+```{r}
+nestingmultiRunGraphTimeME
+```
+
+
+##### Emerged bees per year sample analysis
+
+```{r}
+emergedmultiRunGraphTimeME
+```
+
+
+##### Cell sum per day sample analysis
+
+
+```{r}
+cellSummultiRunGraphTimeME
+```
+
+
+#### RSR
+
+##### Nesting bees per day sample analysis
+
+
+```{r}
+nestingmultiRunGraphTimeRSR
+```
+
+
+##### Emerged bees per year sample analysis
+
+
+```{r}
+emergedmultiRunGraphTimeRSR
+```
+
+
+##### Cell sum per day sample analysis
+
+```{r}
+cellSummultiRunGraphTimeRSR
+```
+
+

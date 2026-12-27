@@ -1,0 +1,115 @@
+---
+title: "outlier_investigation"
+format: html
+---
+
+# Investigating one outlier model run in model run pool
+
+## Loading libraries and source files
+
+```{r}
+library(tidyverse)
+library(here)
+library(patchwork)
+
+```
+
+## Loading in csv file
+
+```{r}
+modelRunPool <- read_csv(here("analysis/data/raw_data/nlrxOutput/test-100-runs_lhs.csv"))
+
+sampleAnalysisGoFCellSum <- read_csv(here("analysis/data/derived_data/sample_size_cellSum.csv"))
+```
+
+### Figuring out which model run has worst GoF metric for ME
+
+```{r}
+
+lowestME <- sampleAnalysisGoFCellSum |> 
+  filter(Gof == "me") |> pull(value) |> min()
+highestME <- sampleAnalysisGoFCellSum |> 
+  filter(Gof == "me") |> pull(value) |> max()
+
+badModelRun <- sampleAnalysisGoFCellSum |> 
+  filter(Gof == "me") |> 
+  filter(value == lowestME) |> distinct(run) |> pull()
+print(paste("The model run number with the largest outlier:", badModelRun))
+
+bestModelRun <- sampleAnalysisGoFCellSum |> 
+  filter(Gof == "me") |> 
+  filter(value == highestME) |> distinct(run) |> pull()
+print(paste("The model run number with the best fit:", bestModelRun))
+```
+
+## Filtering out the model run and comparing it to the avg baseline
+
+```{r}
+
+#Function for getting the avg baseline raw cell sum output of all model runs
+ badRunComparison <- modelRunPool |> 
+   filter(`[step]` > 2555, `[step]` <= 2920) |>
+   summarize(avg = mean(sum.cells.today), .by = `[step]`) |>
+   arrange(`[step]`) |> 
+   mutate(bestRun = modelRunPool |> 
+            filter(`[step]` > 2555, `[step]` <= 2920) |>
+            filter(`[run number]` == bestModelRun) |> 
+            arrange(`[step]`) |> 
+            pull(sum.cells.today)) |> 
+   mutate(outlierRun = modelRunPool |> 
+            filter(`[step]` > 2555, `[step]` <= 2920) |>
+            filter(`[run number]` == badModelRun) |> 
+            arrange(`[step]`) |> 
+            pull(sum.cells.today)) |> 
+   rename(timestep = `[step]`)
+
+ 
+
+```
+
+## Visualizing the raw data
+
+```{r}
+badRunCompPlot <- ggplot(data = badRunComparison) +
+  geom_line(aes(x = timestep, 
+                y = avg,
+                color = "avg")) + 
+  geom_line(aes(x = timestep, 
+                y = bestRun,
+                color = "best fit"),
+            alpha = 0.6) +
+  geom_line(aes(x = timestep, 
+                y = outlierRun,
+                color = "outlier"),
+            alpha = 0.8) +
+  labs(title = "Cell sum outputs of the worst and best ME 
+       model runs against the avg population") +
+  scale_color_viridis_d(option = "D", begin = 0, end = 0.8) +
+  theme_minimal()
+  
+  
+
+badRunCompPlot
+```
+
+## NRMSE difference in best fit and outlier models
+
+```{r}
+lowestNRMSE <- sampleAnalysisGoFCellSum |> 
+  filter(Gof == "nrmse") |> pull(value) |> min()
+highestNRMSE <- sampleAnalysisGoFCellSum |> 
+  filter(Gof == "nrmse") |> pull(value) |> max()
+
+badModelRun <- sampleAnalysisGoFCellSum |> 
+  filter(Gof == "nrmse") |> 
+  filter(value == lowestNRMSE) |> distinct(run) |> pull()
+
+print(paste("The model run number with the largest outlier:", badModelRun))
+print(paste("Model run", badModelRun, "has an NRMSE of", highestNRMSE))
+
+bestModelRun <- sampleAnalysisGoFCellSum |> 
+  filter(Gof == "nrmse") |> 
+  filter(value == highestNRMSE) |> distinct(run) |> pull()
+print(paste("The model run number with the best fit:", bestModelRun))
+print(paste("Model run", bestModelRun, "has an NRMSE of", lowestNRMSE))
+```

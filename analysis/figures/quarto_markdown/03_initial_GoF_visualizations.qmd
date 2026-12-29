@@ -1,0 +1,47 @@
+---
+title: "03_initial_GoF_visualizations"
+format: html
+---
+
+# Visualizing GoF metrics from initial GoF attainment
+The objectives of this file is to visualize the GoF metrics of each sampling 
+method for each of the 3 target model outputs
+
+## Loading in libraries and source code
+```{r}
+library(tidyverse)
+library(here)
+library(patchwork)
+
+source(here("analysis/functions/plot/03_initial_GoF_visualizations.R"))
+```
+
+
+## Making the loaded dfs into long-form dfs
+
+### Nesting bees
+```{r}
+nrmseNestingGraph
+nmaeNestingGraph
+meNestingGraph
+rsrNestingGraph
+
+```
+
+### Emerged bees
+```{r}
+nrmseEmergedGraph
+nmaeEmergedGraph
+meEmergedGraph
+rsrEmergedGraph
+```
+
+### Daily cell sums
+```{r}
+nrmseCellSumGraph
+nmaeCellSumGraph
+meCellSumGraph
+rsrCellSumGraph
+```
+
+

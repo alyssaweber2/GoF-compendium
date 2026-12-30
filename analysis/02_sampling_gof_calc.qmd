@@ -30,6 +30,7 @@ modelRunPool <- modelRunPool |> rename(`[run number]` = X.run.number.,
 ```{r}
 
 # Near perfect
+set.seed(2)
 nearPerfList <- sampling(modelRunPool, 100)
 
 nearPerfSampled <- nearPerfList$sampled
@@ -37,6 +38,7 @@ nearPerfAllOutputs <- nearPerfList$allOutputs
 
 
 # Realistic
+set.seed(2)
 realisticList <- sampling(modelRunPool, 25)
 
 realisticSampled <- realisticList$sampled |>
@@ -44,6 +46,7 @@ realisticSampled <- realisticList$sampled |>
 realisticAllOutputs <- realisticList$allOutputs
 
 # Not-ideal
+set.seed(2)
 notIdealList <- sampling(modelRunPool, 5)
 
 notIdealSampled <- notIdealList$sampled |> 
@@ -159,6 +162,17 @@ allGoFCellSum <- bind_rows(nearPerfAllGoFCellSum,
                            notIdealAllGoFCellSum)
 write_csv(allGoFNesting, file = here("analysis/data/derived_data/all_gof_cellSum.csv"))
 
+
 ```
+
+# Exporting data frames of raw data from each sampling method and one all outputs df (since its the same for all)
+```{r}
+write_csv(nearPerfSampled, file = here("analysis/data/derived_data/raw_output_nearPerf.csv"))
+write_csv(realisticSampled, file = here("analysis/data/derived_data/raw_output_realistic.csv"))
+write_csv(notIdealSampled, file = here("analysis/data/derived_data/raw_output_notIdeal.csv"))
+write_csv(nearPerfAllOutputs, file = here("analysis/data/derived_data/raw_allOutputs.csv"))
+
+```
+
 
 

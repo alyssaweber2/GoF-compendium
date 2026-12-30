@@ -1,0 +1,175 @@
+---
+title: "zoomed_gof_calc"
+format: html
+---
+
+# Calculating GoFs for each of the model outputs, but zoomming in on the bee-active
+timesteps
+
+First step is to attain the raw data each sampling method for the 3 targeted
+outputs, then filter out only the active timesteps, then calcallGOF for them,
+attain new data frames and compare the GoFs
+
+
+## Loading in libraries and csvs
+```{r}
+library(tidyverse)
+library(patchwork)
+library(here)
+
+rawNearPerfDF <- read_csv(here("analysis/data/derived_data/raw_output_nearPerf.csv"))
+rawRealisticDF <- read_csv(here("analysis/data/derived_data/raw_output_realistic.csv"))
+rawNotIdealDF <- read_csv(here("analysis/data/derived_data/raw_output_notIdeal.csv"))
+
+allOutputsDF <- read_csv(here("analysis/data/derived_data/raw_allOutputs.csv"))
+
+```
+
+## Filtering out only for the active days for each DF
+```{r}
+beginFilterDay <- min(rawNearPerfDF |> 
+                        filter(nestingSample != 0 | emergedSample != 0 | cellNumSample != 0) |> 
+                        pull(timestep) |>
+                        min(),
+                      rawRealisticDF |> 
+                        filter(nestingSample != 0 | emergedSample != 0 | cellNumSample != 0) |> 
+                        pull(timestep) |>
+                        min(),
+                      rawNotIdealDF |> 
+                        filter(nestingSample != 0 | emergedSample != 0 | cellNumSample != 0) |> 
+                        pull(timestep) |>
+                        min())
+
+# emerged output not included in filtering because it's cumulative and will remain 
+# non-zero until end of model run
+endFilterDay <- max(rawNearPerfDF |> 
+                        filter(nestingSample != 0 | cellNumSample != 0) |> 
+                        pull(timestep) |>
+                        max(),
+                      rawRealisticDF |> 
+                        filter(nestingSample != 0 | cellNumSample != 0) |> 
+                        pull(timestep) |>
+                        max(),
+                      rawNotIdealDF |> 
+                        filter(nestingSample != 0 | cellNumSample != 0) |> 
+                        pull(timestep) |>
+                        max())
+
+
+rawNearPerfZoomed <- rawNearPerfDF |> 
+  filter(timestep >= beginFilterDay, timestep <= endFilterDay)
+
+rawRealisticZoomed <- rawRealisticDF |> 
+  filter(timestep >= beginFilterDay, timestep <= endFilterDay)
+
+rawNotIdealZoomed <- rawNotIdealDF |> 
+  filter(timestep >= beginFilterDay, timestep <= endFilterDay)
+
+
+```
+
+
+## Calculating GoFs with the filtered DFS containing filtered timesteps
+```{r}
+
+## Near perfect
+
+# Nesting
+nearPerfGoFZoomedNesting <- calcAllGoF(observedDF = rawNearPerfZoomed, 
+              observedCol = "nestingSample", 
+              predictedDF = allOutputsDF,
+              predictedCol = "bees.nesting.today")
+nearPerfGoFZoomedNesting <- nearPerfGoFZoomedNesting |>  
+  mutate(samplingMethod = "near perfect")
+
+# Emerged
+nearPerfGoFZoomedEmerged <- calcAllGoF(observedDF = rawNearPerfZoomed, 
+                          observedCol = "emergedSample", 
+                          predictedDF = allOutputsDF,
+                          predictedCol = "bees.emerged.yr")
+nearPerfGoFZoomedEmerged <- nearPerfGoFZoomedEmerged |>  
+  mutate(samplingMethod = "near perfect")
+
+# Cell Sum
+nearPerfGoFZoomedCellSum <- calcAllGoF(observedDF = rawNearPerfZoomed, 
+                          observedCol = "cellNumSample", 
+                          predictedDF = allOutputsDF,
+                          predictedCol = "sum.cells.today")
+nearPerfGoFZoomedCellSum <- nearPerfGoFZoomedCellSum |>  
+  mutate(samplingMethod = "near perfect")
+
+
+
+
+## Realistic
+
+# Nesting
+realisticGoFZoomedNesting <- calcAllGoF(observedDF = rawRealisticZoomed, 
+                                     observedCol = "nestingSample", 
+                                     predictedDF = allOutputsDF,
+                                     predictedCol = "bees.nesting.today")
+realisticGoFZoomedNesting <- realisticGoFZoomedNesting |>  
+  mutate(samplingMethod = "realistic") 
+  
+
+# Emerged
+realisticGoFZoomedEmerged <- calcAllGoF(observedDF = rawRealisticZoomed, 
+                          observedCol = "emergedSample", 
+                          predictedDF = allOutputsDF,
+                          predictedCol = "bees.emerged.yr")
+realisticGoFZoomedEmerged <- realisticGoFZoomedEmerged |>  
+  mutate(samplingMethod = "realistic") 
+
+# Cell Sum
+realisticGoFZoomedCellSum <- calcAllGoF(observedDF = rawRealisticZoomed, 
+                          observedCol = "cellNumSample", 
+                          predictedDF = allOutputsDF,
+                          predictedCol = "sum.cells.today")
+realisticGoFZoomedCellSum <- realisticGoFZoomedCellSum |>  
+  mutate(samplingMethod = "realistic") 
+
+
+## Not-ideal
+
+# Nesting
+notIdealGoFZoomedNesting <- calcAllGoF(observedDF = rawNotIdealZoomed, 
+                                     observedCol = "nestingSample", 
+                                     predictedDF = allOutputsDF,
+                                     predictedCol = "bees.nesting.today")
+notIdealGoFZoomedNesting <- notIdealGoFZoomedNesting |>  
+  mutate(samplingMethod = "not ideal") 
+
+# Emerged
+notIdealGoFZoomedEmerged <- calcAllGoF(observedDF = rawNotIdealZoomed, 
+                          observedCol = "emergedSample", 
+                          predictedDF = allOutputsDF,
+                          predictedCol = "bees.emerged.yr")
+notIdealGoFZoomedEmerged<- notIdealGoFZoomedEmerged |>  
+  mutate(samplingMethod = "not ideal")
+
+# Cell Sum
+notIdealGoFZoomedCellSum <- calcAllGoF(observedDF = rawNotIdealZoomed, 
+                          observedCol = "cellNumSample", 
+                          predictedDF = allOutputsDF,
+                          predictedCol = "sum.cells.today")
+notIdealGoFZoomedCellSum <- notIdealGoFZoomedCellSum |>  
+  mutate(samplingMethod = "not ideal") 
+
+
+## Binding rows from each sampling method into one df for each sampling method
+
+AllZoomedGoFNesting <- bind_rows(nearPerfGoFZoomedNesting, 
+                           realisticGoFZoomedNesting,
+                           notIdealGoFZoomedNesting)
+
+AllZoomedGoFEmerged <- bind_rows(nearPerfGoFZoomedEmerged, 
+                           realisticGoFZoomedEmerged,
+                           notIdealGoFZoomedEmerged)
+AllZoomedGoFCellSum <- bind_rows(nearPerfGoFZoomedCellSum, 
+                           realisticGoFZoomedCellSum,
+                           notIdealGoFZoomedCellSum)
+
+```
+
+
+

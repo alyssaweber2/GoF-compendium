@@ -162,8 +162,3 @@ write_csv(allGoFNesting, file = here("analysis/data/derived_data/all_gof_cellSum
 ```
 
 
-## Making the loaded dfs into long-form dfs
-```{r}
-
-```
-

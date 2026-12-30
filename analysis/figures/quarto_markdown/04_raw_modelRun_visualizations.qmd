@@ -1,0 +1,48 @@
+---
+title: "04_raw_modelRun_visualizations"
+format: html
+---
+
+# Visualizations of the raw model output compared to the baseline avg of all
+model runs for each model output
+
+## Loading in libraries and source code
+```{r}
+library(tidyverse)
+library(patchwork)
+library(here)
+
+source(here("analysis/functions/plot/04_raw_modelRun_visualizations.R"))
+```
+
+
+## Daily nesting bees output plots comparing varied sampling methods
+```{r}
+rawNestingNearPerf 
+
+rawNestingRealistic 
+
+rawNestingNotIdeal
+```
+
+## Emerged bees output plots comparing varied sampling methods
+```{r}
+
+rawEmergedNearPerf 
+
+rawEmergedRealistic 
+
+rawEmergedNotIdeal
+```
+
+## Daily cell sums output plots comparing varied sampling methods
+```{r}
+
+rawCellSumNearPerf
+
+rawCellSumRealistic
+
+rawCellSumNotIdeal
+```
+
+

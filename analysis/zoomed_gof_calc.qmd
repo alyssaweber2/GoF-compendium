@@ -23,6 +23,9 @@ rawNotIdealDF <- read_csv(here("analysis/data/derived_data/raw_output_notIdeal.c
 
 allOutputsDF <- read_csv(here("analysis/data/derived_data/raw_allOutputs.csv"))
 
+source(here("analysis/functions/calcGoFs.R"))
+source(here("analysis/functions/sampling.R"))
+
 ```
 
 ## Filtering out only for the active days for each DF
@@ -171,5 +174,11 @@ AllZoomedGoFCellSum <- bind_rows(nearPerfGoFZoomedCellSum,
 
 ```
 
+## Writing csvs
+```{r}
+write_csv(AllZoomedGoFNesting, file = here("analysis/data/derived_data/all_gof_nesting_zoomed.csv"))
+write_csv(AllZoomedGoFEmerged, file = here("analysis/data/derived_data/all_gof_emerged_zoomed.csv"))
+write_csv(AllZoomedGoFCellSum, file = here("analysis/data/derived_data/all_gof_cellSum_zoomed.csv"))
+```
 
 

@@ -1,0 +1,51 @@
+---
+title: "raw_modelRun_cCell_visualizations"
+format: html
+---
+
+# Visualizations of the raw output data (nesting bees daily, 
+cumulative cell count, daily count) from the model runs from each 
+sampling method
+
+## Loading in libraries and source code
+```{r}
+library(tidyverse)
+library(here)
+library(patchwork)
+
+source(here("analysis/functions/plot/raw_modelRun_cCell_visualizations.R"))
+
+```
+## Nesting output comparing different samples
+
+```{r}
+rawNestingNearPerf
+rawNestingRealistic
+rawNestingNotIdeal
+
+rawNestingNearPerf + rawNestingRealistic + rawNestingNotIdeal
+```
+
+
+
+## Cumulative cell output comparing different samples
+```{r}
+rawCCellNearPerf
+rawCCellRealistic
+rawCCellNotIdeal
+
+rawCCellNearPerf + rawCCellRealistic + rawCCellNotIdeal
+```
+
+
+## Cell Sum output comparing different samples
+
+```{r}
+rawCellSumNearPerf
+rawCellSumRealistic
+rawCellSumNotIdeal
+
+rawCellSumNearPerf + rawCellSumRealistic + rawCellSumNotIdeal
+```
+
+

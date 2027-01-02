@@ -44,7 +44,8 @@ nl100@experiment <- experiment(expname = "test-100-runs",
                                metrics = c("bees.emerged.yr",
                                            "bees.nesting",
                                            "sum.cells.today",
-                                           "bees.nesting.today"),
+                                           "bees.nesting.today",
+                                           "sum.cells"),
                                variables = list(
                                  "RndSeed" = list(min = 1, max =  200, qfun = "qunif")
                                ),
@@ -138,6 +139,5 @@ setsim(nl100, "simoutput") <- results100
 # Write output to outpath of experiment within nl
 write_simoutput(nl100)
 ```
-
 
 
